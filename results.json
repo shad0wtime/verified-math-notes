@@ -1,0 +1,352 @@
+{
+  "collection": "Verified Math Notes",
+  "version": "1.0.0",
+  "repository": "https://github.com/shad0wtime/verified-math-notes",
+  "public_contributor": "shad0wtime",
+  "provenance": "OpenAI assistants developed the work under the contributor’s direction. It has not been externally human peer reviewed; no priority guarantee.",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "manuscripts": [
+    {
+      "id": "01",
+      "title": "The Carry-Symmetry Law for Digit-Reversing Multiplication",
+      "field": "Digit reversal",
+      "keywords": [
+        "Digit reversal",
+        "Lean 4",
+        "formal verification",
+        "Holt’s symmetric-palintiple conjecture",
+        "symmetric carry classification",
+        "reverse multiples"
+      ],
+      "alternate_names": [
+        "Holt’s symmetric-palintiple conjecture",
+        "symmetric carry classification",
+        "reverse multiples"
+      ],
+      "abstract": "In base ten, 4 × 2178 = 8712; the incoming carries are 0, 3, 3, 0. The same pattern of symmetry has an exact test in every base. An existing positive base-b reverse multiple with multiplier m has symmetric incoming carries exactly when m + 1 divides b.",
+      "statement": "Let 2 ≤ m < b. Suppose a base-b numeral with positive outside digits is m times its digit reversal. Its incoming carries, read from the units column and excluding the final outgoing zero, form a palindrome if and only if m + 1 divides b. A four-digit example exists for every such divisible pair. In a symmetric multiplication every nonzero carry is m − 1.",
+      "verification_status": "lean-checked-principal-result",
+      "verification_scope": "Lean connects ordinary positional-numeral equality to the column equations in both directions. It also proves that the units digit is q = b/(m + 1), the next digit is q − 1, and their gcd is 1. The separate reformulation involving the highest incoming carry, with its two-digit counterexample, has a written proof but no separate Lean theorem.",
+      "historical_context": "Benjamin V. Holt proposed the divisibility criterion; the 2015 revision records it as a conjecture. The criterion is Holt’s, not a new conjecture of this collection.",
+      "primary_references": [
+        {
+          "title": "Holt, Some Thoughts on Determining Symmetric Palintiples (revision, 2015)",
+          "url": "https://arxiv.org/abs/1410.2356v2"
+        },
+        {
+          "title": "Holt’s original version (2014)",
+          "url": "https://arxiv.org/abs/1410.2356v1"
+        }
+      ],
+      "manuscript_pdf": "papers/01-carry-symmetry/paper.pdf",
+      "tex_source": "papers/01-carry-symmetry/paper.tex",
+      "summary_markdown": "papers/01-carry-symmetry/README.md",
+      "formal_declarations": [
+        {
+          "name": "SymmetricCarries.numeral_symmetric_iff_dvd",
+          "source": "papers/01-carry-symmetry/proof/PositionalNumerals.lean",
+          "statement_lean": "theorem numeral_symmetric_iff_dvd {L : Nat} {m b : Int} {a : Int → Int}\n    (H : ValidDigits L m b a) (prod : ReversalProduct L m b a) :\n    Symmetric (L : Int) (canonicalCarries L m b a) ↔ m+1 ∣ b"
+        },
+        {
+          "name": "SymmetricCarries.exists_symmetric_iff",
+          "source": "papers/01-carry-symmetry/proof/SymmetricCarries.lean",
+          "statement_lean": "theorem exists_symmetric_iff (m b : Int) (hm : 2 ≤ m) (hb : m < b) :\n    (∃ (N : Int) (a c : Int → Int), Columns N m b a c ∧ Symmetric N c)\n      ↔ m+1 ∣ b"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "02",
+      "title": "Universality of the Great Peg-Solitaire Boards",
+      "field": "Peg solitaire",
+      "keywords": [
+        "Peg solitaire",
+        "Lean 4",
+        "formal verification",
+        "Bell’s Great boards",
+        "gridless peg solitaire",
+        "G_n universality"
+      ],
+      "alternate_names": [
+        "Bell’s Great boards",
+        "gridless peg solitaire",
+        "G_n universality"
+      ],
+      "abstract": "Choose the empty hole; then name any hole, even the same one, on which the last peg must finish. On every centered Great board with at least 21 holes, both choices can be honored. Every centered Great board with n ≥ 5 rings (4n + 1 holes) permits every ordered pair of starting vacancy and final peg.",
+      "statement": "On the centered Great board Gₙ with n ≥ 5 rings and 4n + 1 holes, choose any holes s and t. Starting with all holes except s occupied, a finite sequence of ordinary drawn-line jumps ends with exactly one peg, at t. The holes s and t may coincide.",
+      "verification_status": "lean-checked-principal-result",
+      "verification_scope": "The proof joins ten rings at a time, starting from ten finite base boards. Lean verifies the drawn-line move equivalence and the induction. It checks 18,134 labeled certificate paths comprising 775,530 jumps; those are finite witnesses, not a limit on board size. A separate written corollary about arbitrary centerless annuli of 10k rings is not part of the formal theorem.",
+      "historical_context": "George I. Bell described the Great boards and conjectured universality for this range. This work supplies a constructive proof of his question.",
+      "primary_references": [
+        {
+          "title": "George I. Bell, Great boards in peg solitaire",
+          "url": "https://www.gibell.net/pegsolitaire/index.html#gridless"
+        },
+        {
+          "title": "Bell’s discussion of universality (2021 comments on The Breitenbach Singularity)",
+          "url": "https://www.puzzlemad.co.uk/2021/05/the-brietenbach-singularity.html"
+        }
+      ],
+      "manuscript_pdf": "papers/02-great-boards/paper.pdf",
+      "tex_source": "papers/02-great-boards/paper.tex",
+      "summary_markdown": "papers/02-great-boards/README.md",
+      "formal_declarations": [
+        {
+          "name": "Great.greatUniversalOnDrawing",
+          "source": "papers/02-great-boards/proof/Great/KernelTheorem.lean",
+          "statement_lean": "theorem greatUniversalOnDrawing {n s t : Nat} (h : 5 ≤ n) (hs : s ≤ 4*n) (ht : t ≤ 4*n) :\n    DrawnPlay (board n) (vacancy (board n) s) (peg t)"
+        },
+        {
+          "name": "Great.greatUniversal",
+          "source": "papers/02-great-boards/proof/Great/KernelTheorem.lean",
+          "statement_lean": "theorem greatUniversal (n : Nat) (h : 5 ≤ n) : Universal (board n)"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "03",
+      "title": "Comparisons and Lucky Cars in Frustrated Parking Functions",
+      "field": "Enumerative combinatorics",
+      "keywords": [
+        "Enumerative combinatorics",
+        "Lean 4",
+        "formal verification",
+        "Parking with Frustrated Drivers, Question 4.2",
+        "frustrated parking functions",
+        "lucky cars"
+      ],
+      "alternate_names": [
+        "Parking with Frustrated Drivers, Question 4.2",
+        "frustrated parking functions",
+        "lucky cars"
+      ],
+      "abstract": "Which drivers get the spaces they wanted, and where do consecutive preferences rise, tie, or fall? The count keeps both kinds of information rather than treating them independently. A binomial product counts required rises, ties and lucky cars in the original preference word, summed over initially occupied layouts. A transfer formula handles exact comparison and luck patterns.",
+      "statement": "Group consecutive equal preferences; inside each block, require a rise from one group to the next. Leave comparisons between blocks free. For block i let ℓᵢ be its size in cars, kᵢ its number of groups and sᵢ the number of group leaders required to be lucky. Set D = Σᵢ(ℓᵢ + kᵢ − sᵢ) and let Tᵢ be the same sum restricted to blocks j > i. For h initially occupied spots, summing over all initial layouts, the number of successful layout/word pairs is binom(D + h, h) × ∏ᵢ binom(Tᵢ + kᵢ, kᵢ). A tie follower cannot be lucky.",
+      "verification_status": "lean-checked-principal-result",
+      "verification_scope": "Lean proves the product from the literal car-by-car parking rule and gives a separate exact transfer expression for any rise/tie/fall and lucky/unlucky/free tests. The PDF also gives an inclusion–exclusion derivation, sampling and thinning results, and a stability result; the sampling, thinning and stability conclusions are not claimed to be Lean-certified.",
+      "historical_context": "Joshua Hallam, Jenson Molebash and Chris Porter asked for the comparison distribution in Question 4.2 of their preprint. Their existing lucky-car counts are not claimed here as new. The authors cite student theses; the Porter thesis was not available for the earlier priority check.",
+      "primary_references": [
+        {
+          "title": "Hallam, Molebash & Porter, Parking with Frustrated Drivers, Question 4.2 (2026)",
+          "url": "https://arxiv.org/abs/2609.35638v1"
+        },
+        {
+          "title": "Jenson Molebash, Parking Lot Functions (2026)",
+          "url": "https://digitalcommons.lmu.edu/math_thesis/3/"
+        }
+      ],
+      "manuscript_pdf": "papers/03-frustrated-parking/paper.pdf",
+      "tex_source": "papers/03-frustrated-parking/paper.tex",
+      "summary_markdown": "papers/03-frustrated-parking/README.md",
+      "formal_declarations": [
+        {
+          "name": "FrustratedParking.Compact.original_binomial_product",
+          "source": "papers/03-frustrated-parking/proof/Compact.lean",
+          "statement_lean": "theorem original_binomial_product (shapes : List (List Group)) (h : Nat)\n    (nonempty : ∀ g ∈ shapes, g ≠ []) :\n    original (carCount shapes) h (requirements (gapAt (rows shapes)) (luckAt (rows shapes))) =\n      binom (dim (specBlocks shapes)+h) h * binomialFactors (specBlocks shapes)"
+        },
+        {
+          "name": "FrustratedParking.original_joint_law",
+          "source": "papers/03-frustrated-parking/proof/Parking.lean",
+          "statement_lean": "theorem original_joint_law (n h : Nat) (gaps : Nat → Option Sign) (lucky : Nat → Option Bool) :\n    original n h (requirements gaps lucky) = orderFormula n h (requirements gaps lucky)"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "04",
+      "title": "When Carries of a Reverse Multiple Fail to Inherit Digit Reversal",
+      "field": "Digit reversal",
+      "keywords": [
+        "Digit reversal",
+        "Lean 4",
+        "formal verification",
+        "palintiple carry inheritance",
+        "Holt §7.1",
+        "reverse multiples"
+      ],
+      "alternate_names": [
+        "palintiple carry inheritance",
+        "Holt §7.1",
+        "reverse multiples"
+      ],
+      "abstract": "In one family, one carry word is itself a reverse multiple and a second one is not, even if the lower multiplier can be chosen freely. The contrast persists in infinitely many bases. The upper multiplier equaling the lower base does not force every carry word to inherit digit reversal; a finite-state test decides inheritance for fixed parameters at all lengths.",
+      "statement": "For every integer t ≥ 0 take upper base G = 25,846,085 + 22,857,960t and upper multiplier 4781. There are two genuine reverse multiples, one with four digits and one with seventeen. In base 4781 the first internal carry word is 577 times its reversal. No allowed lower multiplier works for the second carry word.",
+      "verification_status": "lean-checked-principal-result",
+      "verification_scope": "For admissible fixed upper and lower parameters, the formal development also decides whether some member inherits and whether every member inherits. The bound 1 + k²(m² + 1) is on recognition states (upper multiplier k, lower multiplier m), not on digit length. The formalization derives actual carries from positional numerals.",
+      "historical_context": "The example answers a family-inheritance question in §7.1 of Benjamin V. Holt’s Derived Palintiple Families and Their Palinomials.",
+      "primary_references": [
+        {
+          "title": "Holt, Derived Palintiple Families and Their Palinomials, §7.1 (Integers, 2016)",
+          "url": "https://math.colgate.edu/~integers/q27/q27.pdf"
+        }
+      ],
+      "manuscript_pdf": "papers/04-carry-inheritance/paper.pdf",
+      "tex_source": "papers/04-carry-inheritance/paper.tex",
+      "summary_markdown": "papers/04-carry-inheritance/README.md",
+      "formal_declarations": [
+        {
+          "name": "CarryInheritance.counterexample_in_every_lifted_base",
+          "source": "papers/04-carry-inheritance/proof/CarryInheritance.lean",
+          "statement_lean": "theorem counterexample_in_every_lifted_base (t : Nat) :\n    let G : Int := 25846085 + 22857960*(t : Int)\n    ∃ a b : Int → Int,\n      Palintiple 4 4781 G a ∧ Palintiple 17 4781 G b ∧\n      carryWord 4 4781 G a = U ∧ carryWord 17 4781 G b = V ∧\n      Inherits 4 4781 G a 577 4781 ∧\n      ∀ m : Int, ¬ Inherits 17 4781 G b m 4781"
+        },
+        {
+          "name": "CarryInheritance.Recognition.everyInheritsDecider",
+          "source": "papers/04-carry-inheritance/proof/FamilyDecision.lean",
+          "statement_lean": "def everyInheritsDecider {k G m b : Nat} (hk : 2≤k) (hG : k<G) (hm : 2≤m) (hb : m<b) :\n    Decidable (∀ (L : Nat) (a : Int → Int), Palintiple L k G a → Inherits L k G a m b)"
+        },
+        {
+          "name": "CarryInheritance.Recognition.someInheritsDecider",
+          "source": "papers/04-carry-inheritance/proof/FamilyDecision.lean",
+          "statement_lean": "def someInheritsDecider {k G m b : Nat} (hk : 2≤k) (hG : k<G) (hm : 2≤m) (hb : m<b) :\n    Decidable (∃ (L : Nat) (a : Int → Int), Palintiple L k G a ∧ Inherits L k G a m b)"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "05",
+      "title": "Scoring Bounds for Non-Wrapping Tchuka Ruma",
+      "field": "Relay-sowing solitaire",
+      "keywords": [
+        "Relay-sowing solitaire",
+        "Lean 4",
+        "formal verification",
+        "Tchuka Ruma Solitaire",
+        "non-wrapping relay sowing",
+        "Campbell–Chavey bounds"
+      ],
+      "alternate_names": [
+        "Tchuka Ruma Solitaire",
+        "non-wrapping relay sowing",
+        "Campbell–Chavey bounds"
+      ],
+      "abstract": "The 1995 experiments found score ceilings for four starting loads. The first three now have complete Lean proofs over all board lengths. The fourth still needs a finite computation outside Lean. For k = 1, 2, 3 the all-length maxima 7, 15, 13 first occur at 11, 20, 24 pits; Lean checks all three profiles. The four-seed result (26 at 35 pits) has mixed evidence.",
+      "statement": "With k = 1, 2, 3 seeds in each ordinary pit, the exact global maximum scores are 7, 15, 13, first attained at 11, 20, 24 pits respectively. Lean checks the entire score-versus-length profile in each case. For any k ≥ 1 and achievable r ≥ 1, r scores already fit on a board of at most (k + 1) + (r − 1)(k + 1)(k + 2) pits.",
+      "verification_status": "partial-lean",
+      "verification_scope": "At k = 4 Lean verifies a 26-score play on 35 pits and the final obstruction for a specified automaton. The claim that this automaton covers every reachable 26-score board, and that 35 pits is minimal, needs an exact executable replay outside Lean. A separate infinite-history obstruction is formalized, but the full finite-board theorem for a bounded number of descending starts is written-only. Unrestricted boundedness for arbitrary k is not proved.",
+      "historical_context": "Paul J. Campbell and Darrah P. Chavey reported the four score values and first attaining lengths experimentally. The contribution is the extension from finite tests to all lengths, not discovery of those numbers.",
+      "primary_references": [
+        {
+          "title": "Campbell & Chavey, Tchuka Ruma Solitaire (1995), author-uploaded text",
+          "url": "https://www.researchgate.net/publication/242324161_Tchuka_Ruma_Solitaire"
+        }
+      ],
+      "manuscript_pdf": "notes/05-tchuka-ruma/paper.pdf",
+      "tex_source": "notes/05-tchuka-ruma/paper.tex",
+      "summary_markdown": "notes/05-tchuka-ruma/README.md",
+      "formal_declarations": [
+        {
+          "name": "Profile3.classification",
+          "source": "notes/05-tchuka-ruma/proof/profiles/Profile3.lean",
+          "statement_lean": "theorem classification (n : Nat) : ∀ r, Feasible 3 n r ↔ enough n (threshold r)"
+        },
+        {
+          "name": "Sowing.Packed.Fourth.conditional_ceiling",
+          "source": "notes/05-tchuka-ruma/proof/four-seeds/FourSeedConclusion.lean",
+          "statement_lean": "theorem conditional_ceiling (coverage : EarlierCoverage) {n r b} (play : Play 4 n r b) : r ≤ 26"
+        },
+        {
+          "name": "Sowing.Cutoff.linearBoardCutoff",
+          "source": "notes/05-tchuka-ruma/proof/cutoff/Cutoff.lean",
+          "statement_lean": "theorem linearBoardCutoff {k n r : Nat} (hk : 0<k) {b : Word} (p : Play k n r b) :\n    ∃ m, m ≤ (k+1)+(r-1)*((k+1)*(k+2)) ∧ ∃ b', Play k m r b'"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "06",
+      "title": "The Length Spectrum of the Frogs’ Ring",
+      "field": "Circular movement puzzles",
+      "keywords": [
+        "Circular movement puzzles",
+        "Lean 4",
+        "formal verification",
+        "Dudeney’s Frogs’ Ring",
+        "The Riddle of the Frogs’ Ring",
+        "Canterbury Puzzles 48"
+      ],
+      "alternate_names": [
+        "Dudeney’s Frogs’ Ring",
+        "The Riddle of the Frogs’ Ring",
+        "Canterbury Puzzles 48"
+      ],
+      "abstract": "Dudeney gave the minimum for his twelve frogs. The classification gives every possible length of a legal walk ending at the prescribed target, not just its shortest solution. For Dudeney’s 12 frogs the exact length set is 118 + 42h for integers h ≥ 0; the paper also classifies balanced, near-balanced and singleton-opponent populations.",
+      "statement": "With n frogs of each color and fixed cyclic endpoint offsets k and ℓ as defined in the paper, every possible walk length, and no other, has the form n² + 2n + (n + 1)(k + ℓ) + n(n + 1)h for integer h ≥ 0. Dudeney’s original endpoint conditions select exactly 118 + 42h.",
+      "verification_status": "lean-checked-principal-result",
+      "verification_scope": "Lean also proves both directions of the listed length formulas when the two populations differ by one and when one frog faces at least three of the other color. The move rules act on individually labeled frogs and one hole. These are walks ending at the target, not first-hitting times or counts of distinct walks. No claim is made for all other unequal populations.",
+      "historical_context": "Henry E. Dudeney gave the 118-move minimum in The Canterbury Puzzles, problem 48. The exact progression and labeled endpoint classifications are the subject of this note.",
+      "primary_references": [
+        {
+          "title": "H. E. Dudeney, The Canterbury Puzzles, problem 48 and its solution",
+          "url": "https://www.gutenberg.org/cache/epub/27635/pg27635-images.html"
+        }
+      ],
+      "manuscript_pdf": "papers/06-frogs-ring/paper.pdf",
+      "tex_source": "papers/06-frogs-ring/paper.tex",
+      "summary_markdown": "papers/06-frogs-ring/README.md",
+      "formal_declarations": [
+        {
+          "name": "FrogsRing.balanced_spectrum",
+          "source": "papers/06-frogs-ring/proof/FrogsRing.lean",
+          "statement_lean": "theorem balanced_spectrum {n k l t : Nat} (hn : 0<n) (hk : k<n) (hl : l<n) :\n    Attainable n k l t ↔\n      ∃ h : Nat, t = n*n+2*n+(n+1)*(k+l)+n*(n+1)*h"
+        },
+        {
+          "name": "FrogsRing.near_spectrum",
+          "source": "papers/06-frogs-ring/proof/FrogsUnequal.lean",
+          "statement_lean": "theorem near_spectrum {p q k l t} (hp : 0<p) (hq : 0<q) (hk : k<p) (hl : l<q)\n    (near : p=q+1 ∨ q=p+1) :\n    attainablePQ p q k l t ↔ ∃ a b : Nat,\n       t=p*q+p+q+(p+1)*k+(q+1)*l+p*(p+1)*a+q*(q+1)*b"
+        },
+        {
+          "name": "FrogsRing.singleton_spectrum",
+          "source": "papers/06-frogs-ring/proof/FrogsSingleton.lean",
+          "statement_lean": "theorem singleton_spectrum {p k t : Nat} (hp : 3≤p) (hk : k<p) :\n    attainablePQ p 1 k 0 t ↔ ∃ a b : Nat,\n       2*b≤a ∧ a%p=k ∧ t=2*p+1+(p+1)*a+2*b"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    },
+    {
+      "id": "07",
+      "title": "The Second-Largest Carpet in Dudeney’s Five Crescents of Byzantium",
+      "field": "Exact geometric optimization",
+      "keywords": [
+        "Exact geometric optimization",
+        "Lean 4",
+        "formal verification",
+        "Five Crescents of Byzantium",
+        "Dudeney’s carpet problem",
+        "Amusements in Mathematics 312"
+      ],
+      "alternate_names": [
+        "Five Crescents of Byzantium",
+        "Dudeney’s carpet problem",
+        "Amusements in Mathematics 312"
+      ],
+      "abstract": "The best nonwinning five-queen layouts on an 8 × 8 board fit a square of area 29. Four layouts remain up to symmetry. An exact external census is essential to this all-angle conclusion. The runner-up area is 29 across four symmetry classes (32 labeled layouts). Lean certifies constructions and the fixed-orientation theorem; global exclusions use exact arithmetic outside Lean.",
+      "statement": "Mark five unit tiles that cover the 8 × 8 board by queen lines; a square carpet may touch their boundaries but not overlap their interiors. Across layouts the largest optimum is Dudeney’s 32. Excluding the winning orbit, the largest optimum is 29, attained by exactly four symmetry classes, or 32 labeled marked layouts.",
+      "verification_status": "partial-lean",
+      "verification_scope": "Lean verifies the 32 actual area-29 constructions, the fixed-orientation classification at every center, and arbitrary-angle separation and normalization. The global upper bound 29, exclusion of all other possible orientations, and the global winner bound and uniqueness require an external exact-arithmetic census. Lean’s global reduction has an explicit finite-census premise, not a proof of that premise.",
+      "historical_context": "Henry E. Dudeney gave the area-32 winner in Amusements in Mathematics, problem 312. Here “second-largest” ranks optimized marked layouts up to the winning orbit; it does not rank continuously varying placements on one fixed layout.",
+      "primary_references": [
+        {
+          "title": "H. E. Dudeney, Amusements in Mathematics, problem 312 and solution (1917)",
+          "url": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm"
+        }
+      ],
+      "manuscript_pdf": "notes/07-five-crescents/paper.pdf",
+      "tex_source": "notes/07-five-crescents/paper.tex",
+      "summary_markdown": "notes/07-five-crescents/README.md",
+      "formal_declarations": [
+        {
+          "name": "Crescents.classified_fixed_orientation",
+          "source": "notes/07-five-crescents/proof/Main.lean",
+          "statement_lean": "theorem classified_fixed_orientation {Q : Layout} {h k : R}\n    (board : Q.Sublist (List.range 64)) (five : Q.length=5) (dom : dominates Q=true)\n    (fit : CarpetFits Q 7 3 h k) :\n    ∃ P ∈ (copies ++ orbit winner), ∀ i, i∈Q ↔ i∈P"
+        },
+        {
+          "name": "Crescents.classification_of_forcing",
+          "source": "notes/07-five-crescents/proof/Reduction.lean",
+          "statement_lean": "theorem classification_of_forcing {Q : Layout} {p q h k:R}\n    (board : Q.Sublist (List.range 64)) (five : Q.length=5) (dom : dominates Q=true)\n    (q0:0≤q) (ord:q≤p) (large:58≤p*p+q*q) (fit:CarpetFits Q p q h k)\n    (cert:Forces Q p q h k) :\n    p=7 ∧ q=3 ∧ (p*p+q*q)/2=29 ∧ ∃ P ∈ (copies ++ orbit winner), ∀ i, i∈Q ↔ i∈P"
+        }
+      ],
+      "public_contributor": "shad0wtime"
+    }
+  ]
+}

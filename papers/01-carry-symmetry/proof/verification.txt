@@ -1,0 +1,29 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lean -DwarningAsError=true -o SymmetricCarries.olean SymmetricCarries.lean
+'SymmetricCarries.symmetric_forces_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.base_divisible_forces_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.symmetric_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.every_carry_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.carry_is_zero_or_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.adjacent_units_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.digits_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.unit_pair_gcd_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.exists_symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o PositionalNumerals.olean PositionalNumerals.lean
+'SymmetricCarries.one_digit_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.columns_imply_reversal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.reversal_product_gives_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.numeral_symmetric_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.numeral_carries_and_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Both elaborations and kernel checks: exit 0.
++ leanchecker -v SymmetricCarries PositionalNumerals
+replaying PositionalNumerals
+replaying SymmetricCarries
+Module replay: exit 0.
++ leanexport PositionalNumerals -- [the fourteen theorem names below]
++ leanchecker-paranoid --from-export <export>
+Lean default kernel accepts the solution
+Paranoid kernel replay: exit 0.
++ lean4lean --import <export>
+checked 3513 declarations
+Independent Lean-in-Lean recheck: exit 0.

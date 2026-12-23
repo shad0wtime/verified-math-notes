@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Carry-Symmetry Law for Digit-Reversing Multiplication — Verified Math Notes</title>
+<meta name="description" content="An existing positive base-b reverse multiple with multiplier m has symmetric incoming carries exactly when m + 1 divides b.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="../../index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="../../index.html#verified">Verified results</a></li>
+<li><a href="../../index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="../../REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="shell">
+<article>
+<header class="paper-head">
+<p class="breadcrumb"><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> / <a href="../../index.html#verified">Verified results</a> / 01</p>
+<p class="kicker">Digit reversal · Research note 01</p>
+<h1>The Carry-Symmetry Law for Digit-Reversing Multiplication</h1>
+<p class="meta">Contributed by <strong>shad0wtime</strong> · AI-assisted research under the contributor’s direction.</p>
+<p class="short">When do the carries read the same backwards?</p>
+<span class="badge">Main result · Lean verified</span>
+<p class="lede">In base ten, 4 × 2178 = 8712; the incoming carries are 0, 3, 3, 0. The same pattern of symmetry has an exact test in every base.</p>
+<div class="actions"><a href="paper.pdf" class="primary">Read PDF</a><a href="paper.tex">LaTeX source (.tex)</a><a href="proof/PositionalNumerals.lean">Lean entry point (.lean)</a></div>
+</header>
+<div class="paper-body">
+<section aria-labelledby="result-title">
+<h2 id="result-title">The result</h2>
+<div class="claim"><p>Let 2 ≤ m &lt; b. Suppose a base-b numeral with positive outside digits is m times its digit reversal. Its incoming carries, read from the units column and excluding the final outgoing zero, form a palindrome if and only if m + 1 divides b. A four-digit example exists for every such divisible pair. In a symmetric multiplication every nonzero carry is m − 1.</p></div>
+<h2>What is verified</h2>
+<p>Lean connects ordinary positional-numeral equality to the column equations in both directions. It also proves that the units digit is q = b/(m + 1), the next digit is q − 1, and their gcd is 1. The separate reformulation involving the highest incoming carry, with its two-digit counterexample, has a written proof but no separate Lean theorem.</p>
+<p>Named Lean declaration: <code>SymmetricCarries.numeral_symmetric_iff_dvd</code> · <a href="proof/PositionalNumerals.lean">Source file</a></p>
+</section>
+<section aria-labelledby="context-title">
+<h2 id="context-title">Credit and context</h2>
+<p>Benjamin V. Holt proposed the divisibility criterion; the 2015 revision records it as a conjecture. The criterion is Holt’s, not a new conjecture of this collection.</p>
+<ul class="linklist"><li><a href="https://arxiv.org/abs/1410.2356v2">Holt, Some Thoughts on Determining Symmetric Palintiples (revision, 2015)</a></li><li><a href="https://arxiv.org/abs/1410.2356v1">Holt’s original version (2014)</a></li></ul>
+<p class="meta">Further references are included in the manuscript. The proof record does not establish worldwide priority.</p>
+</section>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Proof sources and evidence</h2>
+<ul class="linklist"><li><a href="proof/SymmetricCarries.lean">Column formulation and existence</a></li><li><a href="proof/verification.txt">Recorded checker output</a></li><li><a href="proof/check_examples.py">Small examples (Python)</a></li></ul>
+<p class="meta">For exact toolchain and build instructions, see the <a href="../../REPRODUCE.md">reproduction guide</a>. The file list below links to the raw individual modules, rather than relying on a web server’s directory listings.</p>
+<details class="files"><summary>Browse all additional files for this work</summary><ul class="tree-list"><li><details><summary>proof/ <span class="meta">(6 files)</span></summary><ul class="tree-list"><li><a href="proof/check_examples.py">check_examples.py</a></li><li><a href="proof/lean-toolchain">lean-toolchain</a></li><li><a href="proof/PositionalNumerals.lean">PositionalNumerals.lean</a></li><li><a href="proof/SymmetricCarries.lean">SymmetricCarries.lean</a></li><li><a href="proof/verification.txt">verification.txt</a></li><li><a href="proof/verify.sh">verify.sh</a></li></ul></details></li></ul></details>
+<p><a href="../../downloads/proof-sources.zip">Download the collection’s complete proof-source ZIP</a></p>
+</section>
+</div></article></main>
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> · <a href="../../REPRODUCE.md">Reproduction guide</a> · <a href="../../downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>

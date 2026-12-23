@@ -1,0 +1,4 @@
+# Preserve the fingerprinted release bytes on every platform.
+* -text
+*.pdf binary
+*.zip binary

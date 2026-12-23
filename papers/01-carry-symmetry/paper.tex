@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=.82in,bottom=.87in,left=.93in,right=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+% Certificate source SHA256 (SymmetricCarries.lean): 2f763de525ec548af1d552e9720bbfecefc8088835cf6abb96dbbe459af1fd08
+% Certificate source SHA256 (PositionalNumerals.lean): 472d0fb63539e818b32c442c15047db0f7f889b84cf5a9127e4a53a6f88383d9
+\author{Contributed by shad0wtime}
+\date{}
+\title{The Carry-Symmetry Law for Digit-Reversing Multiplication}
+\hypersetup{pdftitle={The Carry-Symmetry Law for Digit-Reversing Multiplication},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={palintiples, digit reversal, symmetric carries, Lean}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the carry-symmetry law for digit-reversing multiplication,
+an assertion conjectured by Holt: an existing digit-reversing multiple
+in base \(b\) has symmetric carries if and only if its multiplier plus one
+divides \(b\). A polynomial-content identity shows at once that each nonzero carry is
+maximal and that the digits are relatively prime as a set. A second argument
+with normalized carries gives the divisibility criterion without polynomials.
+A two-digit family shows why maximal-or-zero carries alone do not characterize
+symmetry. The central equivalence, carry dichotomy and existence construction
+are also independently machine-checked in Lean, including the connection to
+ordinary numeral multiplication.
+\end{abstract}
+
+\section{The criterion}
+For integers \(2\le m<b\), suppose both outer digits of the base-\(b\) numeral
+\((a_{N-1},\ldots,a_0)_b\) are nonzero and
+\[
+ (a_{N-1},\ldots,a_0)_b=m(a_0,\ldots,a_{N-1})_b.
+\]
+Following Holt \cite{holt14}, call this an \((m,b)\)-\emph{palintiple}.
+Let \(c_j\) enter column \(j\), where \(j=0\) is the units column.
+Since \(m>1\) and the numeral is positive, \(N\ge2\).
+Then \(c_0=c_N=0\). Its carries are \emph{symmetric} when
+\(c_j=c_{N-1-j}\) for \(0\le j<N\); the final outgoing \(c_N\) is not in
+the word being reflected. For example \(4\cdot2178=8712\) has incoming
+carry word \(0,3,3,0\).
+
+\begin{theorem}\label{main}
+For an existing \((m,b)\)-palintiple, the following are equivalent:
+\begin{enumerate}
+\item The incoming carries are symmetric.
+\item \(m+1\mid b\).
+\item \(c_{N-1}=0\) and every carry belongs to \(\{0,m-1\}\).
+\end{enumerate}
+When these hold, \(a_0=b/(m+1)\) and \(a_1=a_0-1\), so \(\gcd(a_0,\ldots,a_{N-1})=1\).
+For every admissible \(m,b\) with \(m+1\mid b\), such a palintiple exists.
+\end{theorem}
+
+Holt proved sufficiency and the converse for \(\gcd(b,m-1)=1\)
+in \cite[Theorems~6--7]{holt14}. The unrestricted equivalence
+was already stated in \cite[Corollary~2]{holtv1}. Its proof assumed that
+\(d=\gcd(b,m-1)\) and \((m-1)/d\) are coprime; for \(b=6,m=5\)
+both equal \(2\). The revision \cite[Conjecture~1 and Corollary~2]{holtv2}
+returned the unrestricted implication to conjectural status.
+Kendrick characterized the 1089 Young graph by the same divisibility
+condition \cite[Theorem~14]{kendrick}; Remark~15 there distinguishes the
+conjecture for a single word from that graph-level theorem. See also \cite[\S7]{holt16} and \cite[p.~2]{holt17}.
+
+\section{A carry-content identity}
+Column multiplication gives
+\begin{equation}\label{col}
+ m a_{N-1-j}+c_j=a_j+b c_{j+1}\qquad(0\le j<N).
+\end{equation}
+Conversely, any such column equations with admissible digits and the
+two boundary zeros imply the stated reverse multiplication: multiply
+the \(j\)th equation by \(b^j\) and sum, so the carry terms telescope.
+The usual Euclidean division produces these columns from a valid
+multiplication. The bound \(0\le c_j\le m-1\) follows inductively from
+\(m(b-1)+(m-1)=mb-1\). Set \(D=m^2-1\). Eliminating the reflected
+digit between \eqref{col} and its companion gives
+\begin{equation}\label{dig}
+ D a_j=b(m c_{N-j}+c_{j+1})-(m c_{N-1-j}+c_j).
+\end{equation}
+Assume symmetry and set \(c_{-1}=0\). Then \(c_{N-j}=c_{j-1}\),
+including at \(j=0\). Therefore
+\begin{equation}\label{rec}
+ D a_j=b(m c_{j-1}+c_{j+1})-(m+1)c_j,\qquad D a_0=b c_1>0 .
+\end{equation}
+Write \(A(X)=\sum_{j=0}^{N-1}a_jX^j\) and
+\(C(X)=\sum_{j=0}^{N-1}c_jX^j\). Multiply \eqref{rec} by
+\(X^{j+1}\) and sum. Since \(c_{-1}=c_0=c_{N-1}=c_N=0\), no
+boundary terms survive:
+\begin{equation}\label{poly}
+ D X A(X)=\bigl(bm X^2-(m+1)X+b\bigr)C(X).
+\end{equation}
+
+For a nonzero integer polynomial, its content is the positive gcd
+of its coefficients. Contents multiply: after dividing each factor
+by its content, neither factor vanishes modulo any prime, and neither
+does the product since polynomial rings over fields have no zero divisors.
+Taking contents in \eqref{poly}, where \(C\ne0\) by \eqref{rec}, gives
+\[
+ D\gcd(a_0,\ldots,a_{N-1})=
+ \gcd(b,m+1)\gcd(c_0,\ldots,c_{N-1})
+ \le (m+1)(m-1)=D.
+\]
+The left side is a positive multiple of \(D\). Both gcds on the right
+must attain their upper bounds, and the digit gcd is \(1\). In
+particular \(m+1\mid b\) and all nonzero carries equal \(m-1\).
+Since \(c_1>0\), \eqref{rec} gives \(a_0=b/(m+1)\).
+At \(j=1\) the recurrence reduces to
+\((m-1)a_1=a_0c_2-(m-1)\). If \(c_2=0\), then \(a_1=-1\),
+which is impossible. This includes the case \(N=2\), where \(c_2=c_N=0\).
+Thus \(c_2=m-1\) and \(a_1=a_0-1\), proving the stronger assertion
+about the two units-end digits.
+
+Conversely, if \(m+1\mid b\), reduce \eqref{dig} modulo \(m+1\) to get
+\(c_j\equiv c_{N-1-j}\pmod{m+1}\). The carry bound makes the congruence
+an equality. If instead condition~(3) holds, \eqref{dig} at \(j=0\)
+reads \(D a_0=b c_1>0\), so \(c_1=m-1\) and \(b=(m+1)a_0\).
+
+Finally take \(q=b/(m+1)\). The four-digit numeral
+\((mq,mq-1,q-1,q)_b\) is \(m\) times its reversal:
+\eqref{col} holds with incoming carries \(0,m-1,m-1,0\) and zero
+outgoing carry. All digits are in range and both outer digits are
+positive. This finishes Theorem~\ref{main}.
+
+\section{A direct divisibility argument}
+The essential implication from symmetry to divisibility does not need
+polynomials. Put \(h=\gcd(c_0,\ldots,c_{N-1})>0\) and multiply
+\eqref{rec} by \(c_1/h\). Since \(D\mid b c_1\), the term
+\(b c_1(m c_{j-1}/h+c_{j+1}/h)\) is a multiple of \(D\).
+Consequently \(D\mid(m+1)c_1(c_j/h)\) for every \(j\).
+The normalized carries have gcd \(1\), so B\'ezout's identity yields
+\(D\mid(m+1)c_1\). Thus \(m-1\mid c_1\). Positivity and the carry
+bound force \(c_1=m-1\); now \(b=(m+1)a_0\) by \eqref{rec}.
+
+\section{Why the highest incoming carry matters}
+A four-way equivalence considered in \cite[\S7]{holt16}, taken
+literally, omits \(c_{N-1}=0\) from condition~(3). For every \(m\ge2\),
+take \(b=2m+1\). Then
+\[
+ (2m-1,1)_b=(2m-1)b+1=4m^2=m(1,2m-1)_b.
+\]
+The incoming carries are \(0,m-1\); they are divisible by \(m-1\) but
+are not symmetric, and \(b\equiv-1\pmod{m+1}\). Without symmetry
+the outer-column identity is \(D a_0=b c_1-m c_{N-1}\).
+It is exactly the highest incoming carry that cannot be discarded.
+
+\section*{Machine-checked certificate}
+A separate Lean~4.37.1 formalization (\texttt{Std} only) verifies the
+symmetry/divisibility equivalence, \(c_1=m-1\) and \(b=(m+1)a_0\),
+every carry's divisibility and maximal-or-zero dichotomy, adjacent
+units-end digits and primitivity, and existence by the four-digit
+construction. A second module verifies both directions of the
+bridge between numeral equality and column equations. It derives
+the canonical carries by Euclidean division from valid digits,
+\(2\le m<b\), nonzero outer digits and the numeral equality,
+proving all carry bounds and both boundary zeros. It then verifies
+the principal equivalence and the carry and digit consequences at this
+numeral level. It also proves the impossibility of a one-digit
+palintiple. The reformulated criterion~(3) and its two-digit
+counterexample have proofs above but are not separately formalized.
+
+The formal derivation is independent of the two short arguments
+presented here. All fourteen public theorem declarations in the
+two modules compiled with warnings treated as errors, without
+\texttt{sorryAx} or custom axioms (only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}). The dependency-closed
+proof objects for all fourteen declarations were also accepted by
+\texttt{leanchecker-paranoid} and the separate \texttt{lean4lean}
+checker (3,513 declarations in the latter replay). The companion source files are \texttt{SymmetricCarries.lean}
+and \texttt{PositionalNumerals.lean}, kept separate from the TeX.
+
+\section*{Research provenance}
+AI systems developed the arguments, formalized the theorem,
+and drafted this text in response to a human-directed research brief.
+No external human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{holt14} B.~V. Holt, Some general results and open questions on palintiple
+numbers, \emph{Integers} \textbf{14} (2014), A42.
+\href{https://math.colgate.edu/~integers/o42/o42.pdf}{Article}.
+\bibitem{holtv1} B.~V. Holt, A determination of symmetric palintiples,
+\href{https://arxiv.org/pdf/1410.2356v1}{arXiv:1410.2356v1}, 9 October 2014.
+\bibitem{holtv2} B.~V. Holt, Some thoughts on determining symmetric palintiples,
+\href{https://arxiv.org/pdf/1410.2356v2}{arXiv:1410.2356v2}, 28 March 2015.
+\bibitem{kendrick} L.~H. Kendrick, Young graphs: 1089 et al.,
+\emph{J. Integer Seq.} \textbf{18} (2015), Article 15.9.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Kendrick/ken1.pdf}{Article}.
+\bibitem{holt16} B.~V. Holt, Derived palintiple families and their palinomials,
+\emph{Integers} \textbf{16} (2016), A27.
+\href{https://math.colgate.edu/~integers/q27/q27.pdf}{Article}.
+\bibitem{holt17} B.~V. Holt, On permutiples having a fixed set of digits,
+\emph{Integers} \textbf{17} (2017), A20.
+\href{https://math.colgate.edu/~integers/r20/r20.pdf}{Article}.
+\end{thebibliography}
+\end{document}

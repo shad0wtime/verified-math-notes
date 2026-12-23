@@ -1,0 +1,156 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Geometry
+'Crescents.board_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.separator_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.decisive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.opposeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.opposeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Examples
+'Crescents.representatives_dominate' does not depend on any axioms
+'Crescents.four_distinct_orbits' does not depend on any axioms
+'Crescents.runner_constructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.carpet5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Vertices
+'Crescents.vertex_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite
+Checking Fixed
+'Crescents.fixed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.scan_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arrangement
+'Crescents.raw_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.corner_is_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer
+Transfer.lean:23:0: warning: automatically included section variable(s) unused in theorem `Crescents.tcx`:
+  [LE R]
+  [LT R]
+  [LawfulOrderLT R]
+  [IsLinearOrder R]
+  [OrderedRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Transfer.lean:25:0: warning: automatically included section variable(s) unused in theorem `Crescents.tcy`:
+  [LE R]
+  [LT R]
+  [LawfulOrderLT R]
+  [IsLinearOrder R]
+  [OrderedRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Crescents.fixed_to_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rigidity
+'Crescents.nat58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.forced_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllAngles
+'Crescents.Boxes.option_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.Boxes.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Octagon
+Octagon.lean:7:8: warning: automatically included section variable(s) unused in theorem `_private.Octagon.0.Crescents.cancel_den`:
+  [IsLinearOrder R]
+  [OrderedRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsLinearOrder R] [OrderedRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Octagon.lean:54:56: warning: Variable name `q0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Octagon.lean:54:65: warning: Variable name `oq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _oq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Crescents.separator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Symmetries
+'Crescents.index_symmetries' does not depend on any axioms
+'Crescents.all_32_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Normalization
+'Crescents.area_from_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.all_angles_to_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.normalize_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel checked centre 0
+kernel checked centre 1
+kernel checked centre 2
+kernel checked centre 3
+kernel checked centre 4
+kernel checked centre 5
+kernel checked centre 6
+kernel checked centre 7
+kernel checked centre 8
+kernel checked centre 9
+kernel checked centre 10
+kernel checked centre 11
+kernel checked centre 12
+kernel checked centre 13
+kernel checked centre 14
+kernel checked centre 15
+kernel checked centre 16
+kernel checked centre 17
+kernel checked centre 18
+kernel checked centre 19
+kernel checked centre 20
+kernel checked centre 21
+kernel checked centre 22
+kernel checked centre 23
+kernel checked centre 24
+kernel checked centre 25
+kernel checked centre 26
+kernel checked centre 27
+kernel checked centre 28
+kernel checked centre 29
+kernel checked centre 30
+kernel checked centre 31
+kernel checked centre 32
+kernel checked centre 33
+kernel checked centre 34
+kernel checked centre 35
+kernel checked centre 36
+kernel checked centre 37
+kernel checked centre 38
+kernel checked centre 39
+kernel checked centre 40
+kernel checked centre 41
+kernel checked centre 42
+kernel checked centre 43
+kernel checked centre 44
+kernel checked centre 45
+kernel checked centre 46
+kernel checked centre 47
+kernel checked centre 48
+kernel checked centre 49
+kernel checked centre 50
+kernel checked centre 51
+'Crescents.every_listed' depends on axioms: [propext, Classical.choice]
+'Crescents.classified_fixed_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.runner_constructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.four_distinct_orbits' does not depend on any axioms
+'Crescents.contacts_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crescents.classification_of_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nonwinning 5-queen sets: 4856
+Independently replayed closed leaves: 904 maximum depth: 16
+Distinct possible-option lists: 382
+Each was checked against every eligible five-mark set, not just inherited candidates.
+Coverings outside winning orbit: 4856
+Area >29 excluded, and equality can only have (c,s)=(7,3)/sqrt(58).
+Closed boxes discharged: 122 distribution [(2, 1), (3, 1), (4, 1), (6, 14), (7, 15), (8, 41), (9, 19), (10, 30)]
+Finite center test: 20 lines, 52 vertices
+Area-29 marked-board classes: 4
+Fixed orientation labeled counts: [4, 4, 4, 4]
+Marked-board layouts over both signs: 32
+b1 d1 g3 a6 f8 witness  ((2, 15, 31, 40, 53), Fraction(-1, 2), Fraction(-3, 10)) D4 orbit size 8
+b1 e1 h4 b7 f8 witness  ((9, 15, 39, 40, 60), Fraction(-23, 58), Fraction(15, 58)) D4 orbit size 8
+c1 g2 a5 f7 d8 witness  ((9, 22, 39, 40, 60), Fraction(-23, 58), Fraction(15, 58)) D4 orbit size 8
+d1 b2 h4 a5 e8 witness  ((3, 14, 31, 32, 60), Fraction(-7, 58), Fraction(-3, 58)) D4 orbit size 8
+All four displayed constructions verified directly.
+Five-queen coverings: 4860
+Centered diamond configurations: [(1, 8, 47, 54, 61), (2, 9, 16, 55, 62), (5, 14, 23, 48, 57), (6, 15, 40, 49, 58)]
+Closed parameter boxes excluded: 186
+Subdivisions by leaf depth: [(3, 1), (4, 4), (6, 6), (7, 13), (8, 65), (9, 86), (10, 5), (11, 6)]
+Every tilt and every center excluded except the unique diamond family.

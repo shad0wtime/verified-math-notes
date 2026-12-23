@@ -1,0 +1,18 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PASS FourSeedSlice01.lean
+PASS FourSeedSlice00.lean
+PASS FourSeedSlice02.lean
+PASS FourSeedSlice03.lean
+PASS FourSeedSlice04.lean
+PASS FourSeedSlice05.lean
+PASS FourSeedSlice06.lean
+PASS FourSeedSlice07.lean
+PASS FourSeedSlice09.lean
+PASS FourSeedSlice08.lean
+PASS FourSeedSlice10.lean
+PASS FourSeedSlice11.lean
+'Sowing.Packed.Fourth.concrete_last_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Packed.Fourth.conditional_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.playBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.reverseChoices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.actual_reverse_turn' depends on axioms: [propext, Classical.choice, Quot.sound]

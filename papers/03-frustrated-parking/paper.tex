@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=.82in,bottom=.87in,left=.93in,right=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\author{Contributed by shad0wtime}
+\date{}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{Comparisons and lucky cars in frustrated parking functions}
+\hypersetup{pdftitle={Comparisons and lucky cars in frustrated parking functions},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={combinatorics, frustrated parking functions, ascents, descents, plateaus, lucky cars, Lean}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hallam, Molebash and Porter asked for the distribution of ascents, descents
+and plateaus in frustrated parking functions. We give a product of binomial
+coefficients for prescribed rises and ties in the original preference word,
+jointly with prescribed lucky cars. Inclusion--exclusion gives every exact
+comparison word and lucky set. A block-removal bijection proves a more
+general formula summing over initially occupied layouts. It yields a single
+sampling rule relating the joint laws with and without initial occupancy,
+and real stability of the lucky-set polynomial under mixed rise and tie
+requirements.
+\end{abstract}
+
+\section{The product}
+Fix \(n,h\ge0\). There are \(n+h\) numbered spaces, \(h\) of which
+are already occupied. Cars \(1,\ldots,n\) successively request
+\(a_1,\ldots,a_n\in\{1,\ldots,n+h\}\). If its request is vacant a car
+takes it, and is \emph{lucky}. Otherwise it takes the \emph{rightmost}
+vacant space strictly beyond its request; it fails if none exists.
+We count successful \emph{pairs} consisting of an initially occupied
+set and a preference word. This is not a count for a fixed occupied
+set. For \(h=0\) these words are the frustrated parking functions of
+Hallam, Molebash and Porter \cite{hmp}; see also Molebash \cite{molebash}.
+
+Choose disjoint \(U,V\subseteq\{1,\ldots,n-1\}\), prescribing a strict
+rise \(a_i<a_{i+1}\) for \(i\in U\) and a tie \(a_i=a_{i+1}\) for
+\(i\in V\); leave every other gap free. Choose \(S\subseteq[n]\)
+of cars required to be lucky, without specifying the others.
+Cut between cars at every free gap. The resulting consecutive
+\emph{blocks} are nondecreasing, with prescribed strict rises
+separating groups of equal preferences. The first car in each
+group is its \emph{leader}. For block \(i\), from left to right, let
+\(\ell_i,k_i,s_i\) be its length, number of leaders, and number of
+cars in \(S\), respectively. Write
+\[
+ m_i=\sum_{j>i}\ell_j,\qquad K_i=\sum_{j>i}k_j,\qquad
+ T_i=\sum_{j>i}s_j,\qquad K=\sum_i k_i=n-|V|.
+\]
+
+\begin{theorem}\label{prod}
+If a nonleader is required lucky, the count \(N_{n,h}(U,V;S)\) is
+zero. Otherwise
+\begin{equation}\label{eq}
+ N_{n,h}(U,V;S)=
+ \bin{n+K-|S|+h}{h}
+ \prod_i\bin{m_i+K_i-T_i+k_i}{k_i}.
+\end{equation}
+With \(n=0\) the empty product gives \(1\).
+\end{theorem}
+For any specified downward comparison,
+\(\mathbf1_{\rm fall}=1-\mathbf1_{\rm rise}-\mathbf1_{\rm tie}\).
+Similarly, \(\mathbf1_{\rm unlucky}=1-\mathbf1_{\rm lucky}\).
+Expansion therefore determines the count for each exact sign word
+and each exact lucky set. In particular, if \(A,P\) denote the number
+of rises and ties, then
+\[
+ \sum_{a\ \mathrm{successful},\,h=0}x^{A(a)}y^{P(a)}
+ =\sum_{U\cap V=\varnothing} N_{n,0}(U,V;\varnothing)
+ (x-1)^{|U|}(y-1)^{|V|}.
+\]
+Since there are \(n-1-A-P\) falls for \(n\ge1\), this answers
+\cite[Question~4.2]{hmp}. The comparisons are between original
+preferences, not final parking spaces or runs of steps in a Dyck path.
+
+\begin{example}
+With \(n=4,h=0\), there are six lists with a rise, a tie and an
+unrestricted gap. One of the six ends in a rise and one in a tie.
+The four with exact pattern rise--tie--fall are \(1221,1331,1332,2331\).
+In the last two, but not the first two, car~4 is lucky.
+\end{example}
+
+\section{Peeling a block off the street}
+We first justify the local observation that makes the inversion possible.
+Let the first block have length \(\ell\), with its \(k\) distinct
+preferred spaces forming \(P\), and let \(J\) of those spaces be
+vacant just before it parks. Put \(M=\max P\), \(d=\ell-J\).
+
+\begin{lemma}\label{local}
+The block succeeds if and only if at least \(d\) vacant spaces lie
+strictly past \(M\). On success it fills the \(J\) vacant preferences
+and the \(d\) rightmost vacant spaces. The lucky cars are precisely the
+leaders of those \(J\) preferences.
+\end{lemma}
+\begin{proof}
+Every collision must park past \(M\). For a request at \(M\) this is
+the rule. At a request smaller than \(M\), if the rightmost available
+space it can take were at or below \(M\), all vacancies above \(M\)
+would already be gone. If \(M\) is vacant, the collision takes it;
+if it is not, it remains occupied. Either way, the later request at
+\(M\) cannot succeed. Thus until requested, every initially vacant
+preference stays vacant. Exactly \(J\) leaders park at their
+preferences; the \(d\) collisions take successive rightmost spaces
+past \(M\). Conversely, if those \(d\) vacancies exist, these
+activities cannot interfere, and the described parking succeeds.
+\end{proof}
+
+In a successful pair remove the suffix beginning at the leftmost of
+the \(d\) displaced cars' spaces; remove nothing if \(d=0\).
+In the \emph{initial} street the suffix consists of \(d\) units,
+each one vacancy followed by zero or more occupied spaces. At the
+end of the block it is full. A later successful request cannot
+belong to that suffix, and a later car cannot stop there. Removing
+it leaves a shorter street, with the original labels, on which the
+tail of the word succeeds. Every space in \(P\) is now occupied
+in this shorter instance.
+
+For the inverse, start with a successful tail on a street having
+\(H\) initially occupied spaces. Choose \(k\) of these \(H\)
+spaces as \(P\); their sorted order and the prescribed multiplicities
+specify all current preferences. Give each current car a nonnegative
+integer \(g\), forcing \(g=0\) for each leader required lucky.
+\begin{itemize}
+\item A leader with \(g=0\) has its chosen space changed back to
+vacant; give it no suffix unit.
+\item A leader with \(g>0\) leaves its chosen space occupied and
+gets a suffix unit consisting of one vacancy and \(g-1\) occupied
+spaces.
+\item A nonleader gets a unit consisting of one vacancy and \(g\)
+occupied spaces.
+\end{itemize}
+Append the units in \emph{reverse} car order: the first collision
+takes the rightmost added vacancy. Lemma~\ref{local} shows that
+parking the block fills the added suffix and exactly restores the tail.
+Conversely the cut, the chosen spaces, the collision order and every
+unit size are recovered from the original pair. The original number
+of initially occupied spaces is
+\begin{equation}\label{account} h=H-k+\sum g.\end{equation}
+Here \(H-k\) counts the unchosen occupied spaces retained in the
+prefix. For a leader with \(g>0\), one of its \(g\) counts the occupied
+space in the prefix and \(g-1\) count occupied spaces in its suffix
+unit. This proves the bijection. A follower cannot be lucky since
+its leader has already found or occupied its preferred space.
+
+\begin{proof}[Proof of Theorem~\ref{prod}]
+Induct on the number of blocks. A street with no cars and \(h\)
+occupied spaces is unique. In the first block write \(s=s_1\); the
+tail has \(m\) cars, \(K'\) leaders and \(s'\) required lucky cars.
+Let \(D=m+K'-s'\). For each \(H=k+j\), the part of the tail formula
+depending on \(H\), multiplied by the number of choices of \(P\), is
+\[
+ \bin{D+j+k}{j+k}\bin{j+k}{k}=\bin{D+k}{k}\bin{D+k+j}{j}.
+\]
+The first factor supplies the current block's factor in \eqref{eq}.
+The last factor counts weak compositions of \(j\) into \(D+k+1\)
+parts. The \(\ell-s\) free values of \(g\) independently give
+\(\ell-s\) parts with sum \(h-j\), by \eqref{account}. Summing over
+\(0\le j\le h\) counts weak compositions of \(h\) into
+\(D+k+1+\ell-s\) parts, namely \(\bin{D+k+\ell-s+h}{h}\).
+If \(\ell=s\) the list of free \(g\)'s is empty and \(j=h\);
+the formula still holds. This gives precisely \eqref{eq}.
+\end{proof}
+
+\section{Sampling with initial occupancy}
+For the unrestricted count, every block is a singleton;
+Theorem~\ref{prod} gives
+\(N_{n,h}(\varnothing,\varnothing;\varnothing)=
+\bin{2n+h}{h}(2n-1)!!\), with \((-1)!!=1\). The \(h=0\)
+factor is the known count \cite{molebash,hmp}.
+
+\begin{corollary}\label{thinning}
+For \(n\ge1\), start with a uniformly chosen successful word on
+\(n\) vacant spaces. Assign distinct tickets to its \(n-1\) gaps
+and \(n\) cars in a pool of \(2n+h\) tickets. Independently choose
+\(h\) tickets uniformly without replacement. Change a tie at a marked
+gap to a fall, and change every marked lucky car to unlucky. Leave
+all other signs and luck statuses unchanged. The output has the
+joint sign/luck law of a uniform successful pair with \(h\) initially
+occupied spaces, summed over the possible initial sets.
+\end{corollary}
+\begin{proof}
+Under a mixed event requiring the rises in \(U\), ties in \(V\) and
+luck in \(S\), all its \(|V|+|S|\) tie and lucky tickets must escape
+the marks; rises are not altered. This multiplies its clean-street
+probability by
+\[
+ \bin{2n+h-|V|-|S|}{h}\bigg/\bin{2n+h}{h}.
+\]
+This is exactly the ratio from \eqref{eq}, because \(K=n-|V|\)
+and the block factors do not contain \(h\). If the clean probability
+is zero, the mixed event remains impossible. These mixed-event
+probabilities determine the exact joint law by the two indicator
+expansions following the theorem.
+\end{proof}
+In particular the ascent set does not change in distribution.
+The coupling concerns distributions of signs and luck, not adding a
+specific occupied space to an individual word.
+
+\section{Stability under rise and tie conditions}
+For fixed \(U,V,h\), give a successful pair weight
+\(\prod_{j\ {\rm lucky}}q_j\) and let \(F_h(\mathbf q)\) be the sum,
+with no luck conditions imposed. A real polynomial is \emph{stable}
+if it does not vanish when every variable has positive imaginary part.
+
+\begin{proposition}
+The polynomial \(F_h\) is real stable. Consequently its normalized
+lucky-set law is strongly Rayleigh, and its univariate specialization
+\(F_h(t,\ldots,t)\) has only real, nonpositive roots.
+\end{proposition}
+\begin{proof}
+For the given block specification \(\lambda\), let
+\(G_\lambda(z;\mathbf q)=\sum_{h\ge0}F_h(\mathbf q)z^h\).
+The empty problem gives \(1/(1-z)\). In the inverse construction a
+leader \(j\) contributes \(q_j+z/(1-z)\); a follower contributes
+\(1/(1-z)\). Selecting \(k\) of the \(H\) occupied tail spaces and
+accounting for \(H-k\) in \eqref{account} replaces \(z^H\) by
+\(\bin Hk z^{H-k}\), hence acts by \(\partial_z^k/k!\).
+Put \(y=z/(1-z)\), write \(\widehat G_\lambda(y)=G_\lambda(y/(1+y))\),
+and \(\mathcal D=(1+y)^2\partial_y\). A block of length \(\ell\)
+acts by
+\[
+ \widehat G_\lambda(y)=
+ \frac{(1+y)^{\ell-k}}{k!}
+ \prod_{j\ {\rm a\ current\ leader}}(q_j+y)\,
+ \mathcal D^k\widehat G_{\rm tail}(y).
+\]
+Starting at \(1+y\), this expression is a polynomial; its displayed
+linear factors are stable. Products, partial differentiation, and
+specialization of one variable to a real constant preserve stability
+or give the zero polynomial \cite[\S\S2--3]{bbl}. Apply these
+closures also to \(\mathcal D^h\widehat G_\lambda/h!\) at \(y=0\);
+this is \(F_h=[z^h]G_\lambda\). It is not zero by \eqref{eq} with
+all weights one. Diagonal specialization now gives a real polynomial
+without roots in the upper half-plane, hence with only real roots;
+its nonnegative coefficients exclude positive roots.
+\end{proof}
+Stability is asserted under prescribed rises and ties, not after
+subtraction to impose exact descents.
+
+For context, on the unrestricted clean street the lucky-set
+marginal is also the plateau-\emph{value} set of an ordinary
+Stirling permutation, with labels reversed. To see this, generate a
+Stirling permutation by successively inserting adjacent pairs \(ii\)
+in the \(2i-1\) gaps; deleting the largest pair recovers each
+step. Keeping the plateau at a previously required value excludes
+its one internal gap. Thus requiring plateaus at
+\(\{n+1-j:j\in S\}\) gives
+\[
+ \prod_{j=1}^n \bigl(2(n-j)+1-|S\cap\{j+1,\ldots,n\}|\bigr),
+\]
+the singleton-block count in \eqref{eq} with \(h=0\).
+Haglund and Visontai's stable value-indexed refinement for Stirling
+permutations \cite{hv} therefore already covers that unconditioned
+marginal. These plateau values are not equality positions between
+successive \emph{parking preferences}. Similarly, the ascent-only
+marginal has an independent-key interpretation: give car \(i\) a
+uniform key in \(\{1,\ldots,2(n-i)+1\}\).
+The number of weakly increasing keys on a prescribed block of
+length \(g\) ending at \(b\) is \(\bin{2(n-b)+g}{g}\), since
+the last key has the smallest range. This is the \(V=S=\varnothing\)
+block factor, in accord with the related matching insertion
+statistics of \cite[Theorem~3.2]{kmpw}. Neither marginal alone
+specifies the joint sign and luck law in Theorem~\ref{prod}.
+
+\clearpage
+\section*{Formal verification and research provenance}
+Theorem~\ref{prod}, including the obstruction to a lucky nonleader,
+has been verified in Lean 4.37.1. The formal count uses the literal
+car-by-car parking rule, not a recurrence defined to match the formula.
+The verification constructs and inverts the block cut, proves equality
+of the relevant finite cardinalities, and derives the compact binomial
+product. It also translates the group specification to the actual
+rise/tie and required-lucky events in the chronological preference word.
+A separate formal theorem gives an exact parking-order transfer sum
+for every comparison word and every lucky set, including exact descents
+and unlucky statuses.
+
+The exported main compact-law proof passed both the paranoid Lean kernel
+checker and the independently implemented Lean-in-Lean checker
+(4,551 dependency declarations in the latter replay).
+The ticket-thinning corollary, uniform-sampling assertion beyond the
+formal coordinate bijection, and real-stability extension retain
+written proofs; they are not claimed to have been formalized.
+
+AI systems developed and checked the block argument and drafted this
+text in response to a human-directed research brief. Independent
+enumerative checks against the literal parking rule supplement the
+proof. No external human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{hmp} J. Hallam, J. Molebash and C. Porter,
+Parking with frustrated drivers,
+\href{https://arxiv.org/abs/2609.35638v1}{arXiv:2609.35638v1} (2026).
+\bibitem{molebash} J. Molebash, Parking Lot Functions, B.S. thesis,
+Loyola Marymount University, Mathematics Theses 3 (2026).
+\url{https://digitalcommons.lmu.edu/math_thesis/3/}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en and T.~M. Liggett,
+Negative dependence and the geometry of polynomials,
+\emph{J. Amer. Math. Soc.} \textbf{22} (2009), 521--567.
+\href{https://arxiv.org/abs/0707.2340}{Preprint}.
+\bibitem{hv} J. Haglund and M. Visontai, Stable multivariate Eulerian
+polynomials and generalized Stirling permutations,
+\emph{European J. Combin.} \textbf{33} (2012), 477--487.
+\href{https://doi.org/10.1016/j.ejc.2011.10.007}{Article}.
+\bibitem{kmpw} J.~S. Kim, K. M\'esz\'aros, G. Panova and D.~B. Wilson,
+Dyck tilings, increasing trees, descents, and inversions,
+\emph{J. Combin. Theory Ser. A} \textbf{122} (2014), 9--27.
+\href{https://arxiv.org/abs/1205.6578}{Preprint}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,hyperref,tikz}
+\geometry{margin=1in}\hypersetup{hidelinks,pdftitle={The second-largest carpet in Dudeney's Five Crescents of Byzantium}}
+\newtheorem{thm}{Theorem}\newcommand{\pos}[1]{(#1)_+}
+\title{The second-largest carpet in Dudeney's\\Five Crescents of Byzantium}\author{Contributed by shad0wtime}\date{}
+\hypersetup{pdftitle={The second-largest carpet in Dudeney's Five Crescents of Byzantium},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={recreational geometry, Dudeney, Five Crescents, queen covering, partial formalization, Lean}}
+\begin{document}\maketitle\vspace{-2.4em}
+\begin{abstract}
+On an $8$-by-$8$ board, five marked unit tiles must cover the board by queen lines. How large a square carpet can fit without overlapping a mark? Dudeney exhibited an area-$32$ winner in 1917. Exact arithmetic gives the largest optimum among the other layouts: $29$, attained by four symmetry classes. The verification has two parts. Lean checks the actual carpets on all $32$ labelled runner-up layouts and proves completeness at the equality orientation for every translation. A rational interval certificate rules out larger optima and other equality orientations; its full census, like the separate all-angle check of the winner, is verified by an external exact-arithmetic program, not by Lean.
+\end{abstract}
+\begin{center}
+\begin{tikzpicture}[x=.36cm,y=.36cm]
+\definecolor{carpet}{RGB}{196,221,220}\definecolor{edgecol}{RGB}{35,91,91}
+\begin{scope}
+\fill[carpet] (8,4)--(4,8)--(0,4)--(4,0)--cycle;
+\draw[step=1,gray!50,very thin] (0,0) grid (8,8);
+\foreach \x/\y in {1/0,0/1,7/5,6/6,5/7} {\fill[black!75] (\x,\y) rectangle ++(1,1);}
+\draw[edgecol,thick] (8,4)--(4,8)--(0,4)--(4,0)--cycle;\draw (0,0) rectangle (8,8);
+\node[below] at (4,-.25) {\small Dudeney's winner: $32$};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+\fill[carpet] (7.4,5.5)--(2.4,7.5)--(.4,2.5)--(5.4,.5)--cycle;
+\draw[step=1,gray!50,very thin] (0,0) grid (8,8);
+\foreach \x/\y in {3/0,6/1,7/3,0/4,4/7} {\fill[black!75] (\x,\y) rectangle ++(1,1);}
+\draw[edgecol,thick] (7.4,5.5)--(2.4,7.5)--(.4,2.5)--(5.4,.5)--cycle;\draw (0,0) rectangle (8,8);
+\node[below] at (4,-.25) {\small One runner-up: $29$};
+\end{scope}\end{tikzpicture}
+\end{center}
+\section{Two optimization problems, not an area continuum}
+A layout is an unordered set of five distinct tiles such that every tile is marked or lies in the row, column or a diagonal of a mark. A carpet is a closed square contained in the board whose interior avoids the interiors of \emph{whole} marked tiles; boundary contact is permitted. For each layout take its maximum attainable carpet area. These maxima exist by compactness. It is this finite set of layout optima which is ranked: one could of course put a smaller carpet on a winning board.
+
+Dudeney \cite[problem~312 and its solution]{dud} gave the winning area and uniqueness up to the board symmetries. He described other examples as near 29; the exact second-place value and its attaining layouts are the question here. A computational reconstruction \cite[problem~312]{jand} examines the centred diamond and axis-aligned squares and explicitly excludes intermediate orientations from its search. The $4860$ five-queen coverings themselves are classical \cite[ch.~8]{wat}. We recompute them because the identities of the subsets matter.
+\begin{thm}[Exact-arithmetic classification]\label{main}
+The largest optimum is $32$. It is attained only by the square joining the edge midpoints, with four marked layouts forming one orbit. Among all other layouts, the largest optimum is $29$. Exactly four symmetry classes attain it, comprising $32$ labelled placements on the fixed chessboard. Up to symmetry an attaining side has direction $(5,2)$.
+\end{thm}
+The statement combines the mathematical reductions below with the finite enumerations specified in the text. Only the parts identified in Section~\ref{formal} are claimed as proof-assistant theorems.
+
+Here a labelled placement means that the 64 tiles have fixed names, not that the five interchangeable marks carry distinct labels. To exhibit all four classes, centre the board at the origin, use unit tile sides and take a1 at lower left. For each row below add the four vectors $\pm(7/2,3/2),\ \pm(-3/2,7/2)$ to the centre to obtain the carpet's vertices:
+\[
+\begin{array}{ll}\toprule
+ \text{marked tiles}&\text{one attaining centre}\\\midrule
+ \mathrm{c1,h2,h4,a6,f7}&(-1/2,-3/10)\\
+ \mathrm{b2,h2,h5,a6,e8}&(-3/8,1/4)\\
+ \mathrm{b2,g3,h5,a6,e8}&(-23/58,15/58)\\
+ \mathrm{d1,g2,h4,a5,e8}&(-1/10,0)\\\bottomrule
+\end{array}
+\]
+
+
+\section{Separating a carpet from a tile}
+Let $d$ be the half-diagonal of the carpet. Its area is $2d^2$. By reflection, take one diagonal at angle $0\le\alpha\le\pi/4$ from the horizontal; set $c=\cos\alpha$, $s=\sin\alpha$, $A=c-s$, $B=c+s$. Its vertices relative to its centre $(H,K)$ are $\pm d(c,s)$ and $\pm d(-s,c)$. Board containment is equivalent to $|H|,|K|\le4-dc$. A simultaneous quarter-turn of board and carpet can put the centre in the first quadrant without changing the carpet's orientation modulo a right angle.
+
+For a tile centred at $(x,y)$, set $X=x-H$, $Y=y-K$. Its interior is disjoint from the carpet's exactly when at least one inequality holds:
+\begin{equation}
+ |X|\ge dc+\tfrac12,\quad |Y|\ge dc+\tfrac12,\quad
+ |AX+BY|\ge d+c,\quad |BX-AY|\ge d+c. \label{sat}
+\end{equation}
+Indeed for two polygons separation of interiors is equivalent to separated projections in an edge-normal direction: for example their difference polygon is a convex polygon whose edge normals are among those of the two polygons, and its interior contains zero precisely when the two interiors intersect. For the coordinate normals the two half-widths are $dc$ and $1/2$. In directions $(A,B)$ and $(B,-A)$ the unnormalized half-widths are $d$ and $c$. Non-strict inequalities retain touching placements.
+
+Keep track of the sign of the chosen separator: there are eight choices. If two marks choose opposite signs along $(A,B)$, let $(\Delta x,\Delta y)$ be their centres' difference, positive-side tile minus negative-side tile. Adding the two inequalities cancels $(H,K)$, giving
+\[
+ 2d\le ac+bs,\qquad
+ (a,b)=(\Delta x+\Delta y-2,\ \Delta y-\Delta x).
+\]
+For an opposed pair along $(B,-A)$, instead $(a,b)=(\Delta x-\Delta y-2,\ \Delta x+\Delta y)$. In both cases $a,b$ are integers. Cauchy's inequality gives
+\[
+ 2d\le\sqrt{\pos{a}^2+\pos{b}^2},\qquad u_+=\max(u,0).
+\]
+Call an opposed pair \emph{decisive} if the squared bound on the right is at most $58$. Its presence proves $2d^2\le29$. For equality the only nonnegative integer components with squares summing to $58$ are $7,3$ in some order. Proportionality and $c\ge s$ force $(a,b)=(7,3)$ and $(c,s)=(7,3)/\sqrt{58}$.
+
+\section{Certificate that a decisive pair is unavoidable}
+Enumerate the $\binom{64}{5}=7\,624\,512$ tile subsets. For each mark the attacked tiles satisfy same row, column or equal absolute differences of row and column. Keep a set if the union of its five attack masks is the full board, including the five marks themselves. There are $4860$ such sets. Four are the rotations of $\{\mathrm{b1,a2,h6,g7,f8}\}$, the midpoint layouts; omit these four throughout this section. This leaves $4856$ potential runners-up.
+
+To test carpets with $d\ge\sqrt{29/2}$, use the rational relaxation $\lambda=380788655/100000000$; $2\lambda^2<29$. Write $t=\tan(\alpha/2)$,
+\[
+ c(t)=(1-t^2)/(1+t^2),\qquad s(t)=2t/(1+t^2).
+\]
+We cover $0\le t\le5/12$, slightly more than the physical upper endpoint $\sqrt2-1$. All physical centres can be written $H=(4-\lambda c)u,\ K=(4-\lambda c)v$ with $0\le u,v\le1$, since $\lambda<d$. Replace $d$ by $\lambda$ in the thresholds in \eqref{sat}; this only enlarges the possible set.
+
+The following full recurrence specifies a rational certificate. On a parameter box $T\times U\times V$ let $t_-,t_+$ be its $t$ endpoints. Use $C=[c(t_+),c(t_-)]$, $S=[s(t_-),s(t_+)]$; these enclose the function ranges by monotonicity. Evaluate the variables in the order
+\[
+\begin{gathered}
+ R=4-\lambda C,\quad H=RU,\quad K=RV,\quad A=C-S,\quad B=C+S,\\
+ X=x-H,\quad Y=y-K,\quad G=AX+BY,\quad I=BX-AY.
+\end{gathered}
+\]
+All operations are closed interval operations: sum and difference use extremal endpoints, and product takes the minimum and maximum of all four endpoint products. For each tile retain the signed options $X,-X,Y,-Y,G,-G,I,-I$ whose upper endpoint is at least $\lambda\,\inf C+1/2$ for the first four or $\lambda+\inf C$ for the others.
+
+For a still-candidate covering require one retained choice per mark and enumerate the assignments. Remove the covering if there is \emph{no} assignment free of decisive opposed pairs; in particular remove it if a mark has no options. This removal means that any feasible carpet in this box on that layout has the asserted bound and equality orientation, not that equality itself is impossible. If no candidates remain, count a leaf. Otherwise bisect one coordinate at its rational midpoint and recurse on both closed children, passing only surviving candidates. Select the coordinate maximizing its interval length times its weight, with weights
+\[
+ (10,\ 4-\lambda c(t_+),\ 4-\lambda c(t_+))
+\]
+in $(t,u,v)$ order, breaking ties by the first coordinate. Begin with $[0,5/12]\times[0,1]^2$. The exact counts at nonempty leaf depths are:
+\[
+\begin{array}{c|rrrrrrrr}
+\text{depth}&2&3&4&6&7&8&9&10\\
+\text{leaves}&1&1&1&14&15&41&19&30 .
+\end{array}
+\]
+Thus $122$ leaves cover the whole parameter range. Every exclusion uses an enclosure on a closed box, not samples of its interior. A reproducible implementation may abort if any node at depth 11 has survivors; the displayed recurrence reaches no such node. It follows for every one of the $4856$ layouts that its optimum is at most $29$, with only the stated orientation possible at equality.
+
+\section{All equality layouts}
+At equality, $dc=7/2$, $ds=3/2$, so $|H|,|K|\le1/2$. In the fixed orientation the tests become
+\[
+ \max(|X|,|Y|)\ge4,\quad\text{or}\quad |2X+5Y|\ge18,\quad\text{or}\quad|5X-2Y|\ge18 .
+\]
+A finite centre list suffices \emph{without} rounding. Start with the four boundary lines of the centre square. For each tile $(x,y)$ and each $(a,b,w)$ in
+\[
+ (1,0,4),\ (0,1,4),\ (2,5,18),\ (5,-2,18),
+\]
+form the lines $aH+bK=ax+by\pm w$. Retain only lines intersecting the centre square (equivalently, their right sides have absolute value at most $(|a|+|b|)/2$). Deduplicate, intersect all nonparallel pairs and keep their intersections in the square. This gives 20 distinct lines and 52 distinct points. For a fixed selection of signed half-planes for the five marks, the feasible centres are a closed bounded convex polygon, segment or point. Whenever nonempty, this set has a vertex where two nonparallel boundary lines meet. Thus every attaining layout is found by testing these 52 centres, irrespective of how many translations that same layout admits.
+
+For each such centre retain all layouts among the $4856$ whose five tiles pass the displayed tests. Identify two layouts if their sorted row-major cell indices (a1 first, then b1) agree after one of the eight dihedral symmetries. This gives 16 fixed-orientation layouts in four classes of four. Closing these classes under reflection and rotation gives four classes of eight, hence 32 distinct placements. The four representatives and centres listed after Theorem~\ref{main} pass all separation and board tests directly. They are in distinct symmetry classes. Their half-diagonal vectors have adjacent difference $(5,-2)$ or its rotated or reflected counterpart, establishing the asserted side direction.
+
+\section{Checking the previously stated winner}
+For area $32$ we have $d=4$. At $\alpha=0$ the only centre is $(0,0)$. The allowed tiles satisfy $|x|+|y|\ge5$; exactly four dominating layouts remain, namely the rotations of the displayed winner. There are two other points to check: no nonzero angle can attain $32$, and no area greater than $32$ can be attained on those layouts.
+
+For $0<t\le1/16$ one has $c\ge255/257$, $0<s<1/8$ and $R=4(1-c)\le8/257$. The first two tests of \eqref{sat} fail for any tile since $7/2+R<4c+1/2$. For a tile with $|x|+|y|\le4$, each carpet-normal projection is at most $4(c+s)+2cR<4+c$. Thus only the same $24$ tiles with $|x|+|y|\ge5$ are candidates. Each of their four possible dominating layouts contains a quarter-turn of the tile $(7/2,3/2)$. Undo that rotation, allowing either sign for $H,K$. One absolute projection of this tile is at most $2c+5s+2cR<4+c$. The other is at most $5c-2s+2cR$, and the excess above $4+c$ is
+\[
+ (1-c)(8c-4)-2s\le4(1-c)-2s=s(4t-2)<0 .
+\]
+Thus no such angle works.
+
+For $t\in[1/16,5/12]$ reuse the rational recurrence with $\lambda=4$ and start with all $4860$ layouts. Now a covering survives exactly when each of its marks has some retained separator, \emph{without} testing for opposed pairs. Use weights $(10,8t_+^2,8t_+^2)$ for choosing the bisection coordinate, retaining the same tie rule. Since existential separation is sufficient for an exclusion test, one may equivalently retain a tile when the maximum absolute endpoint of $X,Y,G,I$ reaches its respective weakest threshold. At the nonempty leaf depths $3,4,6,7,8,9,10,11$ the counts are $1,4,6,13,65,86,5,6$. All $186$ leaves are discharged. This excludes area $32$ for those angles. A carpet of greater area could be shrunk concentrically to one of area $32$ strictly inside the board, whereas the only area-$32$ carpet touches all four sides. This proves the remaining claims of Theorem~\ref{main}.
+
+
+\section{What is formally verified}\label{formal}
+
+Double the board coordinates, writing $p=2dc$, $q=2ds$ and $(H',K')=(2H,2K)$. The board is now $[-8,8]^2$, and each tile has half-width one. The carpet vertices relative to its centre are $\pm(p,q)$ and $\pm(-q,p)$. Its area in the original units is $(p^2+q^2)/2$; at the proposed runner-up orientation and size, $(p,q)=(7,3)$.
+
+\paragraph{An unconditional fixed-orientation theorem.}
+For \emph{every} centre $(H',K')$, a five-queen covering that admits the physical square with $(p,q)=(7,3)$ is one of the four listed runner-up classes or belongs to the separately excluded winner class. This is a theorem in Lean~4.37.1, stated over any linearly ordered field. Conversely, Lean checks a physical area-$29$ carpet on every one of the $32$ labelled copies of the four representatives, allowing reflected orientation as necessary. It also checks the displayed area-$32$ construction, not the global upper bound $32$.
+
+The carpet is defined by its two perpendicular sides, rather than by declaring a separator test to be the definition of disjointness. At the fixed orientation, the reduction from arbitrary translations to the $52$ candidate centres is formal: signed halfplanes valid at the starting centre remain valid on moving to an intersection of two nonparallel boundary lines. This also covers feasible sets that are just a segment or a point. The exact line intersections, queen attack masks and all $1{,}398{,}628$ five-element sublists tested over the $52$ centre pools are checked by the kernel.
+
+\paragraph{A conditional all-angle theorem.}
+For every normalized orientation Lean proves both directions of the separating-axis criterion. For the less immediate direction, if all eight signed separations fail, one of the eight sectors of the carpet-plus-tile octagon gives an explicit point in both open interiors. Board symmetries and a choice of diagonal take any carpet of area at least $29$ to the normalized root box without changing its area.
+
+There is one explicit hypothesis in the formal reduction of the remaining runner-up question: \emph{every assignment of a valid signed separator to each of the five marks contains a decisive opposed pair}. Under this hypothesis, Lean proves $p=7$, $q=3$, exact area $29$, and membership in the stated classes. In fact, if an opposed pair gives $p^2+q^2\le ap+bq$ and $a_+^2+b_+^2\le58$, then $p,q\ge0$ give
+\[
+ (p-a_+)^2+(q-b_+)^2\le 58-(p^2+q^2)\le0.
+\]
+Thus the components themselves are integers and their squares sum to $58$; $p\ge q$ forces $7,3$. The formal theorem does not silently assume any answer to the chessboard census: the hypothesis is a named premise, \texttt{Forces}.
+
+\paragraph{The external step.}
+The $122$-leaf rational recurrence above verifies that premise for all $4856$ nonwinning coverings. A separate calculation on dyadic intervals directly in $(p,q,H',K')$ reaches $904$ closed leaves of depth at most $16$. Each of the $382$ distinct signed-option lists at its leaves is checked against \emph{every} eligible covering. Lean proves the soundness of the interval bounds used there, but linking the entire atlas and its exhaustive board/sign census to \texttt{Forces} is not yet a kernel-checked theorem. The global all-angle winner exclusion likewise remains an external exact check. The accompanying archive separates the Lean sources and axiom audit from the executable arithmetic certificates; no floating-point or statistical sampling is used.
+
+\paragraph{Provenance and scope.}
+The manuscript, original schematic, formal proofs, and exact-arithmetic verification programs were developed with OpenAI assistants in a human-directed project. This is AI-generated mathematical work; independent human peer review is not claimed. The value $32$ and the winning configuration are Dudeney's. The contribution here is the exact second-place classification, its fixed-orientation formal proof, and checkable bounds over the continuum of positions. An exhaustive historical priority claim is not made.
+\begin{thebibliography}{9}
+\bibitem{dud}H.~E. Dudeney, \emph{Amusements in Mathematics}, Thomas Nelson and Sons, 1917, problem~312, solution p.~219. \href{https://www.gutenberg.org/files/16713/16713-h/16713-h.htm}{Digitized text, Project Gutenberg.}
+\bibitem{jand}V.~Jandhyala, \emph{Statical Chess Puzzles}, computational edition of \emph{Amusements in Mathematics}, no.~312. \href{https://vamshij.com/books/amusements/read/16/}{Online edition.}
+\bibitem{wat}J.~J. Watkins, \emph{Across the Board: The Mathematics of Chessboard Problems}, Princeton University Press, 2004, ch.~8. \href{https://www.jstor.org/stable/j.ctt7s2g5}{Publisher's digital edition.}
+\end{thebibliography}\end{document}

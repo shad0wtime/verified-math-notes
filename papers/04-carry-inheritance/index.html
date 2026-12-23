@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Carries of a Reverse Multiple Fail to Inherit Digit Reversal — Verified Math Notes</title>
+<meta name="description" content="The upper multiplier equaling the lower base does not force every carry word to inherit digit reversal; a finite-state test decides inheritance for fixed parameters at all lengths.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="../../index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="../../index.html#verified">Verified results</a></li>
+<li><a href="../../index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="../../REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="shell">
+<article>
+<header class="paper-head">
+<p class="breadcrumb"><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> / <a href="../../index.html#verified">Verified results</a> / 04</p>
+<p class="kicker">Digit reversal · Research note 04</p>
+<h1>When Carries of a Reverse Multiple Fail to Inherit Digit Reversal</h1>
+<p class="meta">Contributed by <strong>shad0wtime</strong> · AI-assisted research under the contributor’s direction.</p>
+<p class="short">The same multiplier can produce two very different carry words.</p>
+<span class="badge">Main result · Lean verified</span>
+<p class="lede">In one family, one carry word is itself a reverse multiple and a second one is not, even if the lower multiplier can be chosen freely. The contrast persists in infinitely many bases.</p>
+<div class="actions"><a href="paper.pdf" class="primary">Read PDF</a><a href="paper.tex">LaTeX source (.tex)</a><a href="proof/AllResults.lean">Lean entry point (.lean)</a></div>
+</header>
+<div class="paper-body">
+<section aria-labelledby="result-title">
+<h2 id="result-title">The result</h2>
+<div class="claim"><p>For every integer t ≥ 0 take upper base G = 25,846,085 + 22,857,960t and upper multiplier 4781. There are two genuine reverse multiples, one with four digits and one with seventeen. In base 4781 the first internal carry word is 577 times its reversal. No allowed lower multiplier works for the second carry word.</p></div>
+<h2>What is verified</h2>
+<p>For admissible fixed upper and lower parameters, the formal development also decides whether some member inherits and whether every member inherits. The bound 1 + k²(m² + 1) is on recognition states (upper multiplier k, lower multiplier m), not on digit length. The formalization derives actual carries from positional numerals.</p>
+<p>Named Lean declaration: <code>CarryInheritance.counterexample_in_every_lifted_base</code> · <a href="proof/AllResults.lean">Source file</a></p>
+</section>
+<section aria-labelledby="context-title">
+<h2 id="context-title">Credit and context</h2>
+<p>The example answers a family-inheritance question in §7.1 of Benjamin V. Holt’s Derived Palintiple Families and Their Palinomials.</p>
+<ul class="linklist"><li><a href="https://math.colgate.edu/~integers/q27/q27.pdf">Holt, Derived Palintiple Families and Their Palinomials, §7.1 (Integers, 2016)</a></li></ul>
+<p class="meta">Further references are included in the manuscript. The proof record does not establish worldwide priority.</p>
+</section>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Proof sources and evidence</h2>
+<ul class="linklist"><li><a href="proof/CarryInheritance.lean">Infinite counterexample proof</a></li><li><a href="proof/FamilyDecision.lean">Family decision procedure</a></li><li><a href="proof/verification.txt">Recorded checker output</a></li></ul>
+<p class="meta">For exact toolchain and build instructions, see the <a href="../../REPRODUCE.md">reproduction guide</a>. The file list below links to the raw individual modules, rather than relying on a web server’s directory listings.</p>
+<details class="files"><summary>Browse all additional files for this work</summary><ul class="tree-list"><li><details><summary>proof/ <span class="meta">(16 files)</span></summary><ul class="tree-list"><li><a href="proof/AllResults.lean">AllResults.lean</a></li><li><a href="proof/Automaton.lean">Automaton.lean</a></li><li><a href="proof/CarryInheritance.lean">CarryInheritance.lean</a></li><li><a href="proof/check_inheritance.py">check_inheritance.py</a></li><li><a href="proof/Examples.lean">Examples.lean</a></li><li><a href="proof/FamilyDecision.lean">FamilyDecision.lean</a></li><li><a href="proof/lean-toolchain">lean-toolchain</a></li><li><a href="proof/NumeralLink.lean">NumeralLink.lean</a></li><li><a href="proof/OuterDigits.lean">OuterDigits.lean</a></li><li><a href="proof/PositionalNumerals.lean">PositionalNumerals.lean</a></li><li><a href="proof/Recognition.lean">Recognition.lean</a></li><li><a href="proof/Segments.lean">Segments.lean</a></li><li><a href="proof/Shells.lean">Shells.lean</a></li><li><a href="proof/SymmetricCarries.lean">SymmetricCarries.lean</a></li><li><a href="proof/verification.txt">verification.txt</a></li><li><a href="proof/verify.sh">verify.sh</a></li></ul></details></li></ul></details>
+<p><a href="../../downloads/proof-sources.zip">Download the collection’s complete proof-source ZIP</a></p>
+</section>
+</div></article></main>
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> · <a href="../../REPRODUCE.md">Reproduction guide</a> · <a href="../../downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>

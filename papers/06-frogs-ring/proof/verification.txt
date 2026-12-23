@@ -1,0 +1,28 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lean -DwarningAsError=true -o FrogsRing.olean FrogsRing.lean
+'FrogsRing.balanced_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.dudeney_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.problem_48_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.start_is_paper_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.paper_white_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.paper_black_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o FrogsUnequal.olean FrogsUnequal.lean
+'FrogsRing.near_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o FrogsSingleton.olean FrogsSingleton.lean
+'FrogsRing.singleton_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.singleton_white_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.mirror_attainablePQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrogsRing.singleton_windings' depends on axioms: [propext, Classical.choice, Quot.sound]
+All three source builds and kernel checks: exit 0.
++ leanchecker -v FrogsRing FrogsUnequal FrogsSingleton
+replaying FrogsSingleton
+replaying FrogsUnequal
+replaying FrogsRing
+Module replay: exit 0.
++ leanexport FrogsSingleton -- <eleven theorem names listed in script>
++ leanchecker-paranoid --from-export <certificate>
+Lean default kernel accepts the solution
+Paranoid kernel replay: exit 0.
++ lean4lean --import <certificate>
+checked 2602 declarations
+Independent Lean-in-Lean recheck: exit 0.

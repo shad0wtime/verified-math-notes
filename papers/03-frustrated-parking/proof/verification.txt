@@ -1,0 +1,106 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lean -DwarningAsError=true -o Parking.olean Parking.lean
+'FrustratedParking.direct_block_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.trace_lucky_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.block_rearrangements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.direct_block_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.parking_order_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.exact_joint_order_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.original_joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Parking
+replaying Parking
++ lean -DwarningAsError=true -o BlockProduct.olean BlockProduct.lean
+'FrustratedParking.BlockProduct.peel_binomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BlockProduct
+replaying BlockProduct
++ lean -DwarningAsError=true -o Cut.olean Cut.lean
+'FrustratedParking.Cut.physical_cut_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Cut.reconstructed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Cut.physical_g_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Cut.group_free_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Cut.group_selection_at_cut' depends on axioms: [propext, Classical.choice]
++ leanchecker -v Cut
+replaying Cut
++ lean -DwarningAsError=true -o Counting.olean Counting.lean
+'FrustratedParking.Counting.layouts_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.coords_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.coords_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.coords_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.coords_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.exactCoords_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.exactCoords_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.exactCoords_zero' depends on axioms: [propext]
+'FrustratedParking.Counting.exactCoords_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.layouts_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.codes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.codes_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.codes_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.peel_as_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.length_transport_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Counting
+replaying Counting
++ lean -DwarningAsError=true -o PhysicalCounting.olean PhysicalCounting.lean
+'FrustratedParking.Counting.occupiedRoad_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.good_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalPairs_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalPairs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalPairs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.used_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalCodes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalCodes_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Counting.physicalCodes_length' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PhysicalCounting
+replaying PhysicalCounting
++ lean -DwarningAsError=true -o Geometry.olean Geometry.lean
+'FrustratedParking.Geometry.desc_sublist_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.sublist_road_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.occupied_sublist_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.drive_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.groupPrefs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.groupKinds_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.groupPrefs_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Geometry.groupPrefs_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Geometry
+replaying Geometry
++ lean -DwarningAsError=true -o AssemblyBase.olean AssemblyBase.lean
++ leanchecker -v AssemblyBase
+replaying AssemblyBase
++ lean -DwarningAsError=true -o Assembly.olean Assembly.lean
+'FrustratedParking.Assembly.grouped_cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Assembly.grouped_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Assembly.grouped_binomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Assembly
+replaying Assembly
++ lean -DwarningAsError=true -o Repeated.olean Repeated.lean
+'FrustratedParking.consecutive_tie_not_lucky' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Repeated
+replaying Repeated
++ lean -DwarningAsError=true -o Schedule.olean Schedule.lean
+'FrustratedParking.Schedule.matches_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedGood_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.drive_noReluck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedGood_requirements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedPairs_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedPairs_original' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Schedule
+replaying Schedule
++ lean -DwarningAsError=true -o Compact.olean Compact.lean
+'FrustratedParking.Compact.original_binomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Compact
+replaying Compact
++ leanexport Parking -- FrustratedParking.original_joint_law FrustratedParking.direct_block_canonical
++ leanchecker-paranoid --from-export [proof object]
+Lean default kernel accepts the solution
++ lean4lean --import [proof object]
+checked 2276 declarations
++ leanexport Compact -- FrustratedParking.Compact.original_binomial_product FrustratedParking.Assembly.dimension_parameter
++ leanchecker-paranoid --from-export [proof object]
+Lean default kernel accepts the solution
++ lean4lean --import [proof object]
+checked 4570 declarations
++ leanexport Repeated -- FrustratedParking.consecutive_tie_not_lucky
++ leanchecker-paranoid --from-export [proof object]
+Lean default kernel accepts the solution
++ lean4lean --import [proof object]
+checked 927 declarations
+All strict elaboration, module replay, paranoid replay, and independent Lean-in-Lean checks passed.

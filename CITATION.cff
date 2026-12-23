@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "The named handle is the public contributor who directed the AI-assisted work. Cite the individual manuscript for mathematical claims."
+title: "Verified Math Notes: companion proof sources and verification programs"
+type: software
+version: "1.0.0"
+authors:
+  - name: "shad0wtime"
+repository-code: "https://github.com/shad0wtime/verified-math-notes"
+keywords:
+  - Lean
+  - formal proof
+  - recreational mathematics
+  - combinatorics

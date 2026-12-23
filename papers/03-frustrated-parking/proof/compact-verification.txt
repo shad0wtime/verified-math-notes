@@ -1,0 +1,16 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'FrustratedParking.Schedule.matches_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedGood_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.drive_noReluck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedGood_requirements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedPairs_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedParking.Schedule.groupedPairs_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Schedule
+Lean default kernel accepts the solution
+checked 3265 declarations
+Schedule: strict elaboration, kernel module replay, paranoid replay and separate Lean-in-Lean replay passed.
+'FrustratedParking.Compact.original_binomial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Compact
+Lean default kernel accepts the solution
+checked 4551 declarations
+Compact: strict elaboration, kernel module replay, paranoid replay and separate Lean-in-Lean replay passed.

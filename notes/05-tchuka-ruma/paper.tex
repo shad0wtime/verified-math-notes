@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}\hypersetup{hidelinks,pdftitle={Scoring bounds for non-wrapping Tchuka Ruma}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newcommand{\Bcal}{\mathcal B}\newcommand{\ind}{\mathbf 1}
+\title{Scoring bounds for non-wrapping Tchuka Ruma}\author{Contributed by shad0wtime}\date{}
+\hypersetup{pdftitle={Scoring bounds for non-wrapping Tchuka Ruma},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={Tchuka Ruma, relay sowing, automata, partial formalization, Lean}}
+\begin{document}\maketitle\vspace{-2.4em}
+\begin{abstract}
+In 1995 Campbell and Chavey reported apparent score ceilings of $7,15,13,26$ for the no-wrap relay-sowing game with $k=1,2,3,4$ seeds per pit. We certify these ceilings over every finite board length. A finite automaton gives the entire score-versus-length function for each load. For arbitrary $k$, a play scoring $r$ can be compressed onto $(k+1)+(r-1)(k+1)(k+2)$ pits while preserving the relative order of starts. If the distance of a starting pit from the store decreases from the preceding turn at most $J$ times, the maximum score is finite and computable for every fixed $k,J$. Lean also verifies the complete profiles for $k=1,2,3$ and the board-length cutoff for every $k$; the fourth profile uses executable calculations outside the proof kernel. The unrestricted question for general $k$ is not settled here.
+\end{abstract}
+\section{The game and the question}
+The store has distance $0$; ordinary pits are $1,\ldots,n$ in order of increasing distance. Every ordinary pit initially has $k\ge1$ seeds, the store none. A turn begins by picking up all seeds from a nonempty pit. Sow one per successive pit toward the store. If the last seed lands in a previously occupied ordinary pit, lift its entire pile including that seed and continue. Landing last in an empty ordinary pit terminates play; sowing beyond the store is forbidden. A successful turn ends exactly in the store, scoring one and allowing a new free start. We consider successful prefixes only. Denote the maximum score by $M_k(n)$. Adding unused outer pits shows that $M_k$ is nondecreasing.
+
+Campbell and Chavey \cite[pp.~354--355, Conjecture~5 and Table~2]{cc} asked whether $M_k$ is bounded for each $k$. They published \emph{both} the apparent maxima and their first attaining lengths in the table below. The question is whether a longer board ever does better. Section~7 of the author version of Taalman et al.\ \cite{taal} analyzes linear sowing with chaining via complete clearances; Kara\c cam et al.\ \cite[\S4]{kar} instead use cyclic sowing. These are distinct from the all-length partial-score question.
+\begin{thm}\label{four}
+For the first four loads the following global maxima and least attaining lengths hold:
+\[
+\begin{array}{rrrr}\toprule
+ k&\max_n M_k(n)&\text{least attaining }n&\text{largest }n\text{ tested in \cite{cc}}\\
+\midrule 1&7&11&75\\2&15&20&75\\3&13&24&75\\4&26&35&50\\\bottomrule
+\end{array}
+\]
+\end{thm}
+A \emph{descent} in a sequence $S_1,\ldots,S_r$ of start distances is an index $t$ with $S_{t+1}<S_t$. Equal consecutive starts are impossible: the chosen pit is emptied and its turn does not return there.
+\begin{thm}\label{bounded}
+For every $k\ge1$, $J\ge0$, the largest score $U(k,J)$ among all board lengths and all runs with at most $J$ descents is finite and computable.
+\end{thm}
+The six values of $U(k,0)$ for $k=1,\ldots,6$ are $2,3,6,7,7,7$. The proof of boundedness does not rely on these finite evaluations.
+
+\section{A finite language for all board lengths}
+Read a board word from the far end toward the store. Let $L_r$ consist of all residual words after $r$ scores over all lengths. Initially $L_0=k^*$; allowing the empty board has no effect at positive scores. Suppose a finite labelled graph with initial vertex $q_0$ and final set $F$ recognizes $L_r$ by its paths. Form pairs $(q,h)$ beginning at $(q_0,0)$. A carry $h=0$ means the turn has not started; $h>0$ is the hand entering the next pit. For each old edge $q\xrightarrow{v}q'$ add $(q,h)\xrightarrow{w}(q',h')$ for each applicable line:
+\[
+\begin{array}{lrrl}\toprule
+\text{condition}&w&h'&\text{action}\\\midrule
+h=0&v&0&\text{skip}\\
+h=0,\ v>0&0&v&\text{start}\\
+h=1,\ v>0&0&v+1&\text{relay}\\
+h\ge2&v+1&h-1&\text{pass through}\\\bottomrule
+\end{array}
+\]
+There is no valid transition for $h=1,v=0$. The final pairs are $F\times\{1\}$: exactly one remaining seed must enter the store. On an accepting path the old labels give a word in $L_r$, and the table specifies a legal turn on it. Conversely every legal turn on an accepted word produces such a path. The product therefore recognizes exactly $L_{r+1}$. Each turn can add at most one seed to any pit. The old labels thus satisfy $v\le k+r$ and the hand for move $r+1$ is at most $k+r+1$, proving finiteness without bounding board length.
+
+\paragraph{Finite evaluation.}
+Start with one final vertex and a $k$-loop. At each stage enumerate reachable pairs by a queue using the table. Record the shortest distance to a final pair by breadth-first search; stop if none exists. Delete states that cannot reach a final pair. To compress, take as deterministic states the reachable nonempty subsets, beginning with the singleton initial state. Each labelled successor is the union of that label's destinations; a subset accepts if it meets the old final set. Partition into accepting and nonaccepting states, then repeatedly distinguish states whose successors under some label belong to different classes (a missing edge rejects). The stable classes preserve all accepted words: successive refinements distinguish acceptance up to successive word lengths. A shortest accepting word measures pits, not turns.
+
+The complete breakpoints $n:M_k(n)$ are below; before the first breakpoint the optimum is zero. They are obtained by taking the shortest word in each $L_r$ and keeping the last $r$ when that word length repeats.
+\[
+\begin{array}{cl}\toprule k&n:M_k(n)\\\midrule
+1&1:1,\ 3:3,\ 7:5,\ 11:7\\
+2&2:1,\ 5:2,\ 6:4,\ 8:7,\ 14:8,\ 20:15\\
+3&3:1,\ 7:2,\ 8:5,\ 12:8,\ 15:10,\ 16:12,\ 24:13\\
+4&4:1,\ 9:2,\ 10:3,\ 11:7,\ 14:8,\ 17:9,\ 19:11,\ 25:18,\ 35:26\\\bottomrule
+\end{array}
+\]
+Without determinization or minimization, the first failures for $k=1,2,3$ have $31,301,7194$ reachable pairs respectively and none accepting. For $k=4$, the compressed graph for $L_{26}$ has $32\,245$ states. The next product has $204\,552$ reachable pairs and none accepting. A cross-check reads the words in reverse and reverses the carry table: start with $h=1$ next to the store, end in $h=0$ at the far end, enumerate the inverse transitions for the same old pit label, and retain the proved hand bound. At $k=4$, the reverse language for score $26$ has $28\,116$ compressed states. Its next product has $3094$ reachable pairs and none accepting. Both directions give the stated thresholds. Empty $L_r$ excludes every greater score by the prefix property. With padding, this proves Theorem~\ref{four} by finite computation.
+
+For a direct witness in the largest case, number the 35 pits \emph{from the far end}, $1$ to $35$. With four seeds per pit each of the following free starts scores:
+\[
+\begin{gathered}
+32,\ 2,\ 7,\ 3,\ 4,\ 32,\ 1,\ 7,\ 13,\ 31,\ 6,\ 10,\ 7,\\
+14,\ 20,\ 28,\ 25,\ 15,\ 9,\ 18,\ 26,\ 11,\ 21,\ 26,\ 27,\ 30 .
+\end{gathered}
+\]
+For $k=1$, $L_7$ has regular expression $1^*00(20)^*010110100$, also verifiable by testing the product automaton for disagreement with this expression. No pit can make the last sowing to the store: a free start at $d$ needs a pile of $d$ and a forced pickup there needs a \emph{positive} pre-landing pile of $d-1$. The two nearest pits are empty, the third contains one, and none of the others has more than two.
+
+\paragraph{Scope of the formal verification.}
+The Lean 4.37.1 companion checks the complete score profiles for $k=1,2,3$ over every board length, and both directions of the expression for $L_7$ when $k=1$. At $k=4$ it checks the 26-turn play on 35 pits and the final obstruction for the explicit $28\,116$-state reverse automaton $A_{26}$: no word accepted by this automaton admits a complete additional scoring turn with the applicable hand bound. To deduce the global ceiling from that obstruction, every reachable 26-score board, read from the store outwards, must be accepted by $A_{26}$. This earlier coverage and the four-seed least-length claim rest on the executable calculations, not a full Lean replay. For all $k\ge1$, Lean proves the board-length bound in Proposition~\ref{compression}. The start-order refinement is proved in the text. Lean also rules out an infinite outward-moving scoring history whose starts eventually translate by a positive spatial period of the initial tail, as used in Lemma~\ref{impossible}. The full bounded-descent theorem (Theorem~\ref{bounded}) has a written proof but is not fully formalized.
+
+\section{A cutoff preserving the order of starts}\label{cut}
+Set $P=k+1$ and $Q=k+2$. Draw a successful run as one column per pit, from the far end toward the store, and one row per turn in chronological order. At each column begin with $k$ seeds and process its rows by the preceding table. Any row once started remains active to the store.
+\begin{lem}[Collision]\label{collision}
+An interval of ordinary columns with no new starts and at least two active rows contains at most $PQ-1$ columns.
+\end{lem}
+\begin{proof}
+Take the earliest two active rows $a,b$. A row earlier than $a$ could not have been active in any farther-out column: it would still be active. Similarly $b$ has encountered at most the effects of $a$ whenever it has been active. Thus their initial hands $u,v$ in the gap lie in $[1,P]$ and $[1,Q]$. Number gap columns $1,2,\ldots$. Row $a$ empties exactly columns $u,u+P,\ldots$. All others hold $k+1$ after $a$. Row $b$'s prospective relays are at $v,v+Q,\ldots$ until its first coincidence with a zero, where it fails. Since $P,Q$ are coprime and $u,v$ are the first positive representatives of their classes, a coincidence occurs by column $PQ$ if the gap is that long.
+\end{proof}
+\begin{prop}\label{compression}
+Any run scoring $r\ge1$ can be realized, preserving all relative order and equalities among its start distances, on at most $B_k(r)=P+(r-1)PQ$ pits.
+\end{prop}
+\begin{proof}
+Delete the outer prefix unused by every row. At the first remaining column exactly one row starts, since the first such pickup empties it. Through the next start-free gap the single active row traverses virgin pits; its hand cycles with period $P$. Delete complete periods to leave at most $P-1$ intervening columns. The outgoing hands are unchanged, so on the remaining columns all rows evolve identically, starting each new pit with the same $k$. Each later distinct start column is followed by at most $PQ-1$ start-free columns by Lemma~\ref{collision}, including the final gap. If there are $a$ distinct start columns, the length is at most $a+(P-1)+(a-1)(PQ-1)=P+(a-1)PQ\le B_k(r)$. No start column was removed.
+\end{proof}
+If $M_k$ is unbounded, every $r$ occurs as a prefix, so for all $n\ge P$,
+$M_k(n)\ge1+\lfloor(n-P)/(PQ)\rfloor$. Thus unboundedness forces positive lower asymptotic density. For comparison, ordinary board enumeration at $(k,n)=(1,44)$ yields 17 distinct boards at depth seven and none at eight; at $(2,183)$ it gives 1535 boards at depth fifteen and none at sixteen. These lengths are $B_1(8)$ and $B_2(16)$, giving an independent check of the first two ceilings.
+
+\section{An infinite run of increasing starts is impossible}
+Consider a semi-infinite board, every turn still starting at a finite distance. Its initial loads $b_d$ outside some finite prefix have one of two forms:
+\[
+\begin{array}{ll}
+\text{uniform tail:}&b_d=k;\\
+\text{punctured tail:}&b_d=0\text{ for }d\equiv\alpha\pmod P,\quad b_d=P\text{ otherwise}.
+\end{array}
+\]
+Suppose there is an infinite successful run with strictly increasing starts $S_t$. Every pit is eventually reached, and from then on traversed by every turn. Define
+\[
+ T(d)=\min\{t:S_t\ge d\},\quad x(d)=d+T(d)-1,\quad B_t=S_t+t .
+\]
+Give each start, relay or store arrival on turn $t$ at distance $d$ the label $t+d$.
+
+\begin{lem}[Source labels]\label{labels}
+The following map on positive index tokens has every positive integer in its image:
+\[
+ L(B_t)=B_t,\qquad L(x(d))=x(d)-b_d+\ind_{\{d\text{ is a start}\}} .
+\]
+\end{lem}
+\begin{proof}
+The indices $x(d)$ and $B_t$ partition the positive integers: $x(1)=1$ and exactly after $d=S_t$ the sequence of $x$'s skips the index $B_t=x(d)+1$. At a relay in pit $d$ on turn $t$, write $s$ for its last reset time (a start or relay), taking $s=T(d)-1-b_d$ if never reset. The pre-landing pile is $t-s-1$: since the last reset or first visit every intervening turn has passed through, adding one. The departing hand is $t-s$, so its next endpoint has label $t+d-(t-s)=d+s$, the label of the preceding actual or fictitious reset. If the launch is a start, the virgin pit has $b_{S_t}$ seeds and its first endpoint has label $t+S_t-b_{S_t}=L(x(S_t))$. The start itself has label $B_t$. Trace backwards from a store arrival, label $t$. Each time its previous launch is a relay, replace the label by the equal label at the preceding reset. Each replacement at an actual reset strictly lowers the turn index. The trace stops at a start, its first endpoint, or a fictitious reset $x(d)-b_d$ at a nonstart pit. (A start pit's first visit is its start.) These are the displayed sources.
+\end{proof}
+\begin{lem}\label{periodic}
+The set $\Bcal=\{B_t:t\ge1\}$ is eventually periodic for either tail.
+\end{lem}
+\begin{proof}
+In the uniform case $x(d)-k$ is strictly increasing. For sufficiently large $t$, $B_t-P=x(S_t)-k$ is therefore missing from the nonstart images. It is also missing from the start-pit images $B_u-k$, since distinct $B$'s differ by at least two. Exceptions to initial uniformity change only finitely many images. Lemma~\ref{labels} forces $B_t-P\in\Bcal$ for all sufficiently large $t$. Within each residue class modulo $P$ the predecessors thus either stop after finitely many indices or fill the entire tail.
+
+For the punctured case, put $K=\sup b_d<\infty$. Since $L(z)\ge z-K$, preimages of $1,\ldots,M$ lie among $1,\ldots,M+K$. Every target has a preimage, leaving a total excess of at most $K$ preimages, uniformly in $M$. Thus every sufficiently large positive index has exactly one preimage. Put $B(y)=\ind_{\{y\in\Bcal\}}$ and let $A(y)$ indicate $y=x(d)$ for a zero pit. Beyond the exceptional prefix, a zero pit or $B$-token maps to itself. An ordinary positive pit maps to $x-P$, or to $x-P+1$ if used as a start, the latter exactly when $B(x+1)=1$. A zero pit cannot be a start, since it would then be virgin when chosen. For all large $y$, counting preimages gives
+\[
+1=A(y)+B(y)+[1-A(y+P)-B(y+P)-B(y+P+1)]+B(y+P).
+\]
+It follows that $B(y+P+1)=A(y)+B(y)-A(y+P)$. Let $C(n)=\sum_{i=1}^nB(i)$. A physical index $n$ corresponds to distance $n-C(n)$. Thus
+\[
+ A(n)=(1-B(n))\ind_{\{n-C(n)\equiv\alpha\pmod P\}}\quad\text{eventually}.
+\]
+The residues of $n,C(n)$ modulo $P$, together with the bits $B(n-P),\ldots,B(n)$, determine $A(n-P)$ and $A(n)$, hence $B(n+1)$. This is a deterministic update on a finite state set, proving eventual periodicity.
+\end{proof}
+\begin{lem}\label{impossible}
+Neither tail allows an infinite successful run of strictly increasing starts.
+\end{lem}
+\begin{proof}
+A sufficiently late period of $\Bcal$ of length $l$ containing $m>0$ starts gives $S_{t+m}=S_t+a$ for all large $t$, with $a=l-m>0$ since $B_{t+1}-B_t\ge2$. Replace $m,a$ by $Pm,Pa$ if necessary to make $a$ a period of the load tail. Let $h_d(t)$ be the hand just after acting at pit $d$, before dropping into $d-1$. It exists for all large $t$. Success gives $h_1(t)=1$.
+
+At each fixed pit $d$, sufficiently late turns have their start farther out. The map $F:h_{d+1}\mapsto h_d$ on these streams, considered modulo finite prefixes, is independent of $d$: if the entering hand exceeds one, subtract one. If it is one and its preceding occurrence of one was on turn $u$, the intervening passes have placed $t-u-1$ seeds, so the outgoing hand is $t-u$. If ones occur only finitely often, eventually just subtraction is used. Thus $F$ is well defined on legal tails and commutes with time shifts.
+
+Choose $D$ large enough that initial loads at $d$ and $d+a$ agree for all $d\ge D$, and all starts reaching these regions occur in the periodic regime, with the first start reaching $D+a$ exactly $m$ turns after the first reaching $D$. The last condition follows from $S_{t+m}=S_t+a$ by choosing $D$ beyond all exceptional starts and their shifts. Prior to first reaching either region its pits are virgin. Thereafter starts and all successive pit actions in the regions are translates, by induction on turns and then on pits within a turn. Hence $h_{D+a}(t+m)=h_D(t)$ eventually. Applying $F^{D-1}$ gives $h_{a+1}(t+m)=h_1(t)=1$ eventually. But two consecutive entering hands of one at ordinary pit $a$ lose: the first empties the pit, and on the next turn the last seed lands in the newly empty pit. This contradiction proves the lemma.
+\end{proof}
+
+\section{From long finite histories to an infinite one}
+Suppose arbitrarily long successful histories with at most $J$ descents exist. Choose a sequence whose lengths tend to infinity. For each turn $t$ in succession take a subsequence on which its start is eventually a fixed finite distance or tends to infinity; in the latter case also fix its residue modulo $P$. Passing to a diagonal subsequence preserves all these properties.
+
+At most one coordinate escapes to infinity. Otherwise consider the earliest two escaping turns. All other preceding starts act only in a common bounded suffix. Between this suffix and the smaller of the two escaping starts is an arbitrarily long interval. The first escaping turn traverses virgin $k$-piles there. Apart from its start and a bounded initial segment it leaves a zero in one residue class modulo $P$ and $P$ seeds in every other pit. The second turn enters the common interior with hand at most $k+2$, since farther out it has met only virgin or first-turn pits. Its first endpoint is reached within $k+2$ pits; thereafter every legal endpoint there sees $P$ seeds and forces the next endpoint $P+1$ pits farther on. Since $P,P+1$ are coprime it must encounter a zero in a sufficiently long interval. This contradiction excludes two escaping turns.
+
+With no escaping turn, each finite prefix stabilizes to actual legal starts on the uniform semi-infinite board: it uses only finitely many pits. With one escape, discard the prefix through that turn. All earlier starts lie in a bounded suffix. Above it, the escaping turn has a fixed phase modulo $P$ on each fixed window, leaving the punctured tail. Its hand upon entering the bounded suffix likewise stabilizes because it cycles on virgin pits, so deterministic play produces stable limiting piles on that suffix as well. Each later finite prefix is thus legal on the limiting board. In either case we have an infinite successful history of finite starts with at most $J$ descents, since $J+1$ descents would already occur in a finite prefix. Drop a further finite prefix through the last descent, if there is one. The remaining starts strictly increase; removing finitely many turns changes only finitely many initial pits. Lemma~\ref{impossible} for the same tail type now gives a contradiction.
+
+To compute $U(k,J)$, test $r=1,2,\ldots$ in order. By Proposition~\ref{compression} and padding, it suffices for each $r$ to enumerate the legal histories of length $r$ on the single board with $B_k(r)$ pits; keep the last start and count descents. On the first empty level return $r-1$. The finiteness just proved ensures termination. This completes the proof of Theorem~\ref{bounded}.
+
+For $J=0$ a smaller enumeration suffices. In the compressed increasing-start run every gap between consecutive start distances, including the gap from the store to the nearest start, is at most $PQ$. Indeed the outermost gap with just one active row can be compressed to at most $P-1$ intervening columns, and every other gap has at most $PQ-1$ by Lemma~\ref{collision}. For a single start the one-row bound suffices. Append outward gaps of $1,\ldots,PQ$ to the current board, filling the new pits with $k$ seeds, and simulate the new turn. Recurse only when it scores. This gives maximum depths $2,3,6,7,7,7$ for $k=1,\ldots,6$. For instance $4,19,27,30,36,39,41$ are seven successful increasing start distances for $k=4$.
+
+\paragraph{Provenance and scope.}
+This AI-generated manuscript arose from a human-directed research project. OpenAI assistants developed the arguments, wrote verification programs, and checked the draft. Independent human mathematical review is not claimed. The four score values and their first attaining lengths are credited to the published finite experiments of Campbell and Chavey. No unrestricted boundedness theorem or absolute historical priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{cc}P.~J. Campbell and D.~P. Chavey, \emph{Tchuka Ruma Solitaire}, The UMAP Journal \textbf{16} (1995), no.~4, 343--365. \href{https://www.researchgate.net/publication/242324161_Tchuka_Ruma_Solitaire}{Author-uploaded text.}
+\bibitem{taal}L.~Taalman, A.~Tongen, B.~Warren, F.~Wyrick-Flax and I.~Yoon, \emph{Mancala matrices}, College Math.~J. \textbf{44} (2013), no.~4, 273--283. \href{https://doi.org/10.4169/college.math.j.44.4.273}{doi:10.4169/college.math.j.44.4.273}. \href{https://educ.jmu.edu/~taalmala/Matrix_Paper.pdf}{Author version, Section~7.}
+\bibitem{kar}C.~Kara\c cam, H.~Yak{\i}t, E.~Erkoca and M.~A. Topuz, \emph{Mathematical modeling of strategic play in Mangala, Mancala, and Tchuka Ruma}, Board Game Studies Journal \textbf{20} (2026), no.~1. \href{https://doi.org/10.2478/bgs-2026-0004}{doi:10.2478/bgs-2026-0004}.
+\end{thebibliography}\end{document}

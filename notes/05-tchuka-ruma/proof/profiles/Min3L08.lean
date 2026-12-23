@@ -1,0 +1,81 @@
+import Seed3L08
+import Metric
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option linter.unusedVariables false
+namespace Sowing.Packed.Seed3
+private def z8b0x33 (i : Nat) : Nat := (if i < 16 then (if i < 8 then (if i < 4 then (if i < 2 then (if i < 1 then 0x55565966574c30b38d3ce68c else 0x3163914523965d649334d351) else (if i < 3 then 0x3cf28e78f29e44d38d3915cd else 0x5173933d52cf5125de39e3ce)) else (if i < 6 then (if i < 5 then 0x61c82061c81892471c3d42d2 else 0x30c31041430c410410514514) else (if i < 7 then 0x34e55559a55545e48c40c60c else 0x2d555554d69041655148e692))) else (if i < 12 then (if i < 10 then (if i < 9 then 0x55230d59041669658f41250c else 0x70e3a254975051049131554d) else (if i < 11 then 0x88d38e4ce24d55535d5d1394 else 0x75575d95151339734d38e3ce)) else (if i < 14 then (if i < 13 then 0x39a5134d15d36d245a59d54d else 0x58d55575d4d561258e3d33d4) else (if i < 15 then 0x6db3913cf5d33934124914df else 0x6d34d76df7df5d76df5e38db)))) else (if i < 24 then (if i < 20 then (if i < 18 then (if i < 17 then 0x5cf4d32cb3cf4cf3d34d36d3 else 0x3cb5cb2d72cf2d75cf3cf5cf) else (if i < 19 then 0x44c40d35451565451441d44b else 0x29451450c64f3d5510411359)) else (if i < 22 then (if i < 21 then 0x2cc54f3d565554e3d17532cb else 0x85421c3d33d140b2d450c511) else (if i < 23 then 0x48d68831450c71640d4db34d else 0x48d58c30d34e36130c35a35a))) else (if i < 28 then (if i < 26 then (if i < 25 then 0x45241969571431c51c724413 else 0x39358d6534d251349049649a) else (if i < 27 then 0x79531451c71251745534e495 else 0x5923557124943d2451490592)) else (if i < 30 then (if i < 29 then 0x89e7965a269a68d40e3d5397 else 0x49239239249269a49679e6a2) else (if i < 31 then 0x48a59638e396596392492292 else (if i < 32 then 0x49228e39259e28e39238a38e else 0x3cc4d34d84d34dc29628e392))))))
+private def z8b33x66 (i : Nat) : Nat := (if i < 49 then (if i < 41 then (if i < 37 then (if i < 35 then (if i < 34 then 0x2d839470f6d05d341031740b else 0x50e39871428a2534d34d34d3) else (if i < 36 then 0x40a2934cb2d028b50e51851c else 0x6d531268c3204c76ce38f398)) else (if i < 39 then (if i < 38 then 0x2cc64c6513191cb4d34d32db else 0x31050b2cc49241231a68c320) else (if i < 40 then 0x65451b4d32db4db6db8d5491 else 0x6124914d244f4554594113d8))) else (if i < 45 then (if i < 43 then (if i < 42 then 0x39a50e4da89259a68d54c410 else 0x7542d34db6d74d669050e3d7) else (if i < 44 then 0x4506146d145339141044f551 else 0x6503d74ce3dc68e48e68d695)) else (if i < 47 then (if i < 46 then 0x75966186186175d555561659 else 0x45144d44d35145165945575d) else (if i < 48 then 0x44925554d34d55554d451449 else 0x45d74935935144d24d34d34d)))) else (if i < 57 then (if i < 53 then (if i < 51 then (if i < 50 then 0x551449461659359661351451 else 0x45936184d451455555759455) else (if i < 52 then 0x2d63cf28e49249249b549659 else 0x3536ce69a3d659249a3da3d7)) else (if i < 55 then (if i < 54 then 0x6cd3555d3249212492492497 else 0x24949248a24a4cd4d36d3597) else (if i < 56 then 0x29a51164b18d35139535b5cf else 0x6592cb7ca2d860b60629248a))) else (if i < 61 then (if i < 59 then (if i < 58 then 0x44f4ce28f4d329e2d144f44b else 0x41061c7109184d229a69a894) else (if i < 60 then 0x3142cf3cf5d745141245a40e else 0x65351e34d653352661455659)) else (if i < 63 then (if i < 62 then 0x7523507105104db68a692492 else 0x35135931951040f3d75d3690) else (if i < 64 then 0x82081c71451461748d44e6d9 else (if i < 65 then 0x41040c51c720728618a18820 else 0x51430c31451430c410408410))))))
+private def z8b0x66 (i : Nat) : Nat := (if i < 33 then z8b0x33 i else z8b33x66 i)
+private def z8b66x99 (i : Nat) : Nat := (if i < 82 then (if i < 74 then (if i < 70 then (if i < 68 then (if i < 67 then 0x60c41031420c30c30c414214 else 0x61831862031041041041c70c) else (if i < 69 then 0x418614518414510410420420 else 0x31041061061851451c618418)) else (if i < 72 then (if i < 71 then 0x59654e38935145861060c820 else 0x30d65939555165145954e64e) else (if i < 73 then 0x44c3147922081d1451451451 else 0x5882114514492096997955a2))) else (if i < 78 then (if i < 76 then (if i < 75 then 0x25144925915131055430c696 else 0x41061839228e3892975ca5c5) else (if i < 77 then 0x5d245545965985244d492410 else 0x5903d040f34f3d76db3cf8d7)) else (if i < 80 then (if i < 79 then 0x6516514564d16182d328e38e else 0x3963dc3103db3cf4d75cf49a) else (if i < 81 then 0x6db9e77df7df7d34d030b4cf else 0x4d32d34d32cb3cf1cf3cf3d3)))) else (if i < 90 then (if i < 86 then (if i < 84 then (if i < 83 then 0x3cb5cb3cf3c72cb2cb2cb3c7 else 0x4d37df5d72cb5d77cb3cf3cf) else (if i < 85 then 0x4175d72df7cb3cf3d73d34d7 else 0x35461851835554d34d208310)) else (if i < 88 then (if i < 87 then 0x2d37511904104104102cc618 else 0x6555504104081c8658515850) else (if i < 89 then 0x34d25658958420440f5132cb else 0x596414518a204504513d7351))) else (if i < 94 then (if i < 92 then (if i < 91 then 0x64d3ce3cf38c39669a38e3a2 else 0x38e79658e6585184157925ca) else (if i < 93 then 0x79e79e3ca58e6cf2cf38e49a else 0x28e18a38e38e38e49a6a699e)) else (if i < 96 then (if i < 95 then 0x38e38e29628e38e18a28a28a else 0x49259249e79658a29659e28e) else (if i < 97 then 0x3073cf59658a79e28e38e58e else (if i < 98 then 0x3cf2d75cc4d75d35cc51430c else 0x1876175203d249014f3cf3cf))))))
+private def z8b99x132 (i : Nat) : Nat := (if i < 115 then (if i < 107 then (if i < 103 then (if i < 101 then (if i < 100 then 0x2150c70cf39249850f3cf3c7 else 0x5e77d03d040e58c40c308555) else (if i < 102 then 0x38e38d2cd65955534d8554d3 else 0x35d5553585d35cf51625830d)) else (if i < 105 then (if i < 104 then 0x35175d75d55935a28e34d459 else 0x54934d24924924d34d34d34d) else (if i < 106 then 0x45155554925555574934d34d else 0x49658b2cb18e38e54934d555))) else (if i < 111 then (if i < 109 then (if i < 108 then 0x5d37d710e38e38e38e38a2d6 else 0x2c75141d41825ce38e386146) else (if i < 110 then 0x48c61851481249699e60b3cb else 0x4187145d64962172cd34d30c)) else (if i < 113 then (if i < 112 then 0x30c31071c71c71460c64930c else 0x31420c30c20820820830c30c) else (if i < 114 then 0x41051451451451c51c50c30c else 0x55554a28a28a14d35430c514)))) else (if i < 123 then (if i < 119 then (if i < 117 then (if i < 116 then 0x7960cd34d34d34d34928a551 else 0x5ca38a29314158d34d345592) else (if i < 118 then 0x1d628c2cb44b5d77d145595d else 0x6db6d72d820b2cf5db595455)) else (if i < 121 then (if i < 120 then 0x2cb2cb2cb2cb2cb2cb2cf6db else 0x3d34d34d34d36d34db4cb2cb) else (if i < 122 then 0x51051450924910c3132cb2d3 else 0x11545d54c30c30c30c30c309))) else (if i < 127 then (if i < 125 then (if i < 124 then 0x28a28a38625624401530c30c else 0x20b48a28e28a28a28a28a28a) else (if i < 126 then 0x2cb0d42cb2cb2cb2cb2cb208 else 0x2492492492492492492032cb)) else (if i < 129 then (if i < 128 then 0x28a4ca28a28a28a1c71ca449 else 0x24918618940820820820820a) else (if i < 130 then 0x20f1c71c71c7249252249249 else (if i < 131 then 0x1061851451c7186186208208 else 0xc4103145104))))))
+private def z8b66x132 (i : Nat) : Nat := (if i < 99 then z8b66x99 i else z8b99x132 i)
+private def z8b0x132 (i : Nat) : Nat := (if i < 66 then z8b0x66 i else z8b66x132 i)
+private def z8data (i : Nat) : Nat := z8b0x132 i
+private def z8 (i : Nat) : Nat := readField 6 63 z8data i
+private def metric8 : Metric := ⟨2104,z8⟩
+private theorem d8r0t65 : DistRegion a8 metric8 0 65 := distRegion (by decide +kernel)
+private theorem d8r65t131 : DistRegion a8 metric8 65 131 := distRegion (by decide +kernel)
+private theorem d8r0t131 : DistRegion a8 metric8 0 131 := joinDist d8r0t65 d8r65t131
+private theorem d8r131t197 : DistRegion a8 metric8 131 197 := distRegion (by decide +kernel)
+private theorem d8r197t263 : DistRegion a8 metric8 197 263 := distRegion (by decide +kernel)
+private theorem d8r131t263 : DistRegion a8 metric8 131 263 := joinDist d8r131t197 d8r197t263
+private theorem d8r0t263 : DistRegion a8 metric8 0 263 := joinDist d8r0t131 d8r131t263
+private theorem d8r263t328 : DistRegion a8 metric8 263 328 := distRegion (by decide +kernel)
+private theorem d8r328t394 : DistRegion a8 metric8 328 394 := distRegion (by decide +kernel)
+private theorem d8r263t394 : DistRegion a8 metric8 263 394 := joinDist d8r263t328 d8r328t394
+private theorem d8r394t460 : DistRegion a8 metric8 394 460 := distRegion (by decide +kernel)
+private theorem d8r460t526 : DistRegion a8 metric8 460 526 := distRegion (by decide +kernel)
+private theorem d8r394t526 : DistRegion a8 metric8 394 526 := joinDist d8r394t460 d8r460t526
+private theorem d8r263t526 : DistRegion a8 metric8 263 526 := joinDist d8r263t394 d8r394t526
+private theorem d8r0t526 : DistRegion a8 metric8 0 526 := joinDist d8r0t263 d8r263t526
+private theorem d8r526t591 : DistRegion a8 metric8 526 591 := distRegion (by decide +kernel)
+private theorem d8r591t657 : DistRegion a8 metric8 591 657 := distRegion (by decide +kernel)
+private theorem d8r526t657 : DistRegion a8 metric8 526 657 := joinDist d8r526t591 d8r591t657
+private theorem d8r657t723 : DistRegion a8 metric8 657 723 := distRegion (by decide +kernel)
+private theorem d8r723t789 : DistRegion a8 metric8 723 789 := distRegion (by decide +kernel)
+private theorem d8r657t789 : DistRegion a8 metric8 657 789 := joinDist d8r657t723 d8r723t789
+private theorem d8r526t789 : DistRegion a8 metric8 526 789 := joinDist d8r526t657 d8r657t789
+private theorem d8r789t854 : DistRegion a8 metric8 789 854 := distRegion (by decide +kernel)
+private theorem d8r854t920 : DistRegion a8 metric8 854 920 := distRegion (by decide +kernel)
+private theorem d8r789t920 : DistRegion a8 metric8 789 920 := joinDist d8r789t854 d8r854t920
+private theorem d8r920t986 : DistRegion a8 metric8 920 986 := distRegion (by decide +kernel)
+private theorem d8r986t1052 : DistRegion a8 metric8 986 1052 := distRegion (by decide +kernel)
+private theorem d8r920t1052 : DistRegion a8 metric8 920 1052 := joinDist d8r920t986 d8r986t1052
+private theorem d8r789t1052 : DistRegion a8 metric8 789 1052 := joinDist d8r789t920 d8r920t1052
+private theorem d8r526t1052 : DistRegion a8 metric8 526 1052 := joinDist d8r526t789 d8r789t1052
+private theorem d8r0t1052 : DistRegion a8 metric8 0 1052 := joinDist d8r0t526 d8r526t1052
+private theorem d8r1052t1117 : DistRegion a8 metric8 1052 1117 := distRegion (by decide +kernel)
+private theorem d8r1117t1183 : DistRegion a8 metric8 1117 1183 := distRegion (by decide +kernel)
+private theorem d8r1052t1183 : DistRegion a8 metric8 1052 1183 := joinDist d8r1052t1117 d8r1117t1183
+private theorem d8r1183t1249 : DistRegion a8 metric8 1183 1249 := distRegion (by decide +kernel)
+private theorem d8r1249t1315 : DistRegion a8 metric8 1249 1315 := distRegion (by decide +kernel)
+private theorem d8r1183t1315 : DistRegion a8 metric8 1183 1315 := joinDist d8r1183t1249 d8r1249t1315
+private theorem d8r1052t1315 : DistRegion a8 metric8 1052 1315 := joinDist d8r1052t1183 d8r1183t1315
+private theorem d8r1315t1380 : DistRegion a8 metric8 1315 1380 := distRegion (by decide +kernel)
+private theorem d8r1380t1446 : DistRegion a8 metric8 1380 1446 := distRegion (by decide +kernel)
+private theorem d8r1315t1446 : DistRegion a8 metric8 1315 1446 := joinDist d8r1315t1380 d8r1380t1446
+private theorem d8r1446t1512 : DistRegion a8 metric8 1446 1512 := distRegion (by decide +kernel)
+private theorem d8r1512t1578 : DistRegion a8 metric8 1512 1578 := distRegion (by decide +kernel)
+private theorem d8r1446t1578 : DistRegion a8 metric8 1446 1578 := joinDist d8r1446t1512 d8r1512t1578
+private theorem d8r1315t1578 : DistRegion a8 metric8 1315 1578 := joinDist d8r1315t1446 d8r1446t1578
+private theorem d8r1052t1578 : DistRegion a8 metric8 1052 1578 := joinDist d8r1052t1315 d8r1315t1578
+private theorem d8r1578t1643 : DistRegion a8 metric8 1578 1643 := distRegion (by decide +kernel)
+private theorem d8r1643t1709 : DistRegion a8 metric8 1643 1709 := distRegion (by decide +kernel)
+private theorem d8r1578t1709 : DistRegion a8 metric8 1578 1709 := joinDist d8r1578t1643 d8r1643t1709
+private theorem d8r1709t1775 : DistRegion a8 metric8 1709 1775 := distRegion (by decide +kernel)
+private theorem d8r1775t1841 : DistRegion a8 metric8 1775 1841 := distRegion (by decide +kernel)
+private theorem d8r1709t1841 : DistRegion a8 metric8 1709 1841 := joinDist d8r1709t1775 d8r1775t1841
+private theorem d8r1578t1841 : DistRegion a8 metric8 1578 1841 := joinDist d8r1578t1709 d8r1709t1841
+private theorem d8r1841t1906 : DistRegion a8 metric8 1841 1906 := distRegion (by decide +kernel)
+private theorem d8r1906t1972 : DistRegion a8 metric8 1906 1972 := distRegion (by decide +kernel)
+private theorem d8r1841t1972 : DistRegion a8 metric8 1841 1972 := joinDist d8r1841t1906 d8r1906t1972
+private theorem d8r1972t2038 : DistRegion a8 metric8 1972 2038 := distRegion (by decide +kernel)
+private theorem d8r2038t2104 : DistRegion a8 metric8 2038 2104 := distRegion (by decide +kernel)
+private theorem d8r1972t2104 : DistRegion a8 metric8 1972 2104 := joinDist d8r1972t2038 d8r2038t2104
+private theorem d8r1841t2104 : DistRegion a8 metric8 1841 2104 := joinDist d8r1841t1972 d8r1972t2104
+private theorem d8r1578t2104 : DistRegion a8 metric8 1578 2104 := joinDist d8r1578t1841 d8r1841t2104
+private theorem d8r1052t2104 : DistRegion a8 metric8 1052 2104 := joinDist d8r1052t1578 d8r1578t2104
+private theorem d8r0t2104 : DistRegion a8 metric8 0 2104 := joinDist d8r0t1052 d8r1052t2104
+theorem low8 {n b} (h : Play 3 n 8 b) : 12≤n := metricLeast c8 d8r0t2104 h
+end Sowing.Packed.Seed3

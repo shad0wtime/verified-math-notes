@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}\hypersetup{hidelinks,pdftitle={The Length Spectrum of the Frogs' Ring}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newcommand{\W}{\mathrm W}\newcommand{\B}{\mathrm B}\newcommand{\vac}{\square}
+\newcommand{\Nzero}{\mathbb Z_{\ge0}}
+\title{The Length Spectrum of the Frogs' Ring}\author{Contributed by shad0wtime}\date{}
+\hypersetup{pdftitle={The Length Spectrum of the Frogs' Ring},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={recreational mathematics, Frogs Ring, moves, winding, Lean}}
+\begin{document}\maketitle\vspace{-2.4em}
+\begin{abstract}
+Dudeney gave a shortest solution of 118 moves to his puzzle on a ring of thirteen stones. We determine not just the shortest route but every possible length for each labelled block exchange on a ring with $n$ frogs of each colour. For prescribed rotations $k,\ell$ the lengths are $n^2+2n+(n+1)(k+\ell)+n(n+1)h$, $h\ge0$. For Dudeney's specified finish they are $118,160,202,\ldots$. A winding count proves necessity, and two single-colour circuits realize all allowed lengths. We also classify all lengths when the populations differ by one, and when a single frog faces at least three of the other colour. All three classifications are also verified in Lean on a board of individually labelled frogs.
+\end{abstract}
+\section{The board and the historical question}
+Let $p,q\ge1$ and $L=p+q+1$. Number the stones $0,\ldots,L-1$ clockwise. In clockwise order the initial board is
+\[
+ W_0\,W_1\cdots W_{p-1}\ \vac\ B_0\,B_1\cdots B_{q-1}.
+\]
+White frogs move clockwise, black frogs counterclockwise. A move is a step into the hole from a neighbouring stone or a jump across exactly one frog of the opposite colour into the hole. The edge between $L-1$ and $0$ is available in both cases, subject to the moving colour's direction. At the target the clockwise colour pattern is $\B^q\vac\W^p$: the hole ends at stone $q$, not generally at its initial stone $p$. We ask for lengths of finite legal walks ending in a prescribed labelled target, not first-hitting times or counts of different walks.
+
+H.~E. Dudeney's problem~48 in \emph{The Canterbury Puzzles} \cite{dud} has $p=q=6$ and specifies an exchange of particular frogs. The expanded text gives both its $118$-move solution and two general minimum formulas: $3n^2+2n-2$ for the far-end pair, $n^2+4n+2$ for the near-end pair ($n\ge2$). A modern computational check \cite{audit} replays the path and checks these two minima for $2\le n\le8$; Jandhyala \cite{jand} also checks the example. The linear shifting-checkers problem, for which Wang et al.\ \cite{wang} describe optimal solutions, is a distinct variant without the wrapping edge. The issue addressed here is the labelled \emph{ring} spectrum, including nonminimal lengths.
+
+For an integer $u$ write $[u]_m$ for its least nonnegative residue modulo $m$. Labels of a single colour cannot pass one another. Their cyclic orders are therefore fixed; the only possible labelled targets are cyclic rotations in each of the two final blocks. Use offsets $0\le k<p$, $0\le\ell<q$ in the colours' respective directions:
+\begin{equation}
+ W_i\longmapsto q+1+[i+k]_p,\qquad B_j\longmapsto[j-\ell]_q.\label{target}
+\end{equation}
+\begin{thm}\label{balanced}
+For $p=q=n\ge1$ every pair $k,\ell$ occurs. The lengths of walks to target \eqref{target} are exactly
+\[
+ n^2+2n+(n+1)(k+\ell)+n(n+1)h,\qquad h\in\Nzero .
+\]
+\end{thm}
+For $n=6$, preserving both block orders gives $48,90,132,\ldots$; the near-end exchange has $(k,\ell)=(1,1)$ and begins at $62$; the far-end exchange has $(5,5)$ and begins at $118$. The common gap is $42$. Dudeney's minima are recovered by setting $h=0$, not claimed as new results.
+
+\section{Winding and crossings}
+Lift each frog's clockwise coordinate to an integer, starting with $w_i=i$ and $b_j=p+1+j$. A white lift increases by one or two when that frog moves; a black lift decreases correspondingly. Write their final lifts as $w_i=u_i+\alpha_iL$, $b_j=v_j-\beta_jL$, where $u_i,v_j$ are the target stones in \eqref{target}. Monotonicity gives $\alpha_i,\beta_j\ge0$. Let $A=\sum_i\alpha_i$ and $B=\sum_j\beta_j$, the total cut crossings in the respective directions.
+
+\begin{lem}\label{winding}
+For arbitrary $p,q$ a labelled finishing walk of length $T$ satisfies
+\begin{align}
+ A&=k+pa,\qquad B=\ell+qb,\qquad a,b\in\Nzero;\label{wind}\\
+ T&=pq+p+q+(p+1)A+(q+1)B.\label{length}
+\end{align}
+\end{lem}
+\begin{proof}
+Since frogs of one colour never cross, $w_0<\cdots<w_{p-1}<w_0+L$ throughout (interpret the assertion trivially when $p=1$); the same ordered inequality holds for $b_0,\ldots,b_{q-1}$. The increasing white lifts thus have a common winding count except for the last $k$, whose count is one higher where the target slot index wraps. For blacks the first $\ell$ have one additional negative winding. This gives \eqref{wind}.
+
+For each white-black pair consider $\lfloor(w_i-b_j)/L\rfloor$. Initially it is $-1$. Each move makes it nondecreasing; it increases precisely when these two frogs pass, that is, when one jumps over the other. To see this, the difference crosses a multiple of $L$ precisely when the moving frog passes the stationary frog's physical stone; no two endpoints coincide. A jump therefore increases the sum of the floors once, and a step leaves it unchanged. At the end $0<u_i-v_j<L$, so the final floor is $\alpha_i+\beta_j$. The jump count is $N_{\rm jump}=pq+qA+pB$. The sum of travel distances of the two colours, both counted positively, is
+\[
+ D=p(q+1)+q(p+1)+L(A+B),
+\]
+by the sums of the ordinary coordinates of their initial and terminal blocks. Since a jump covers two intervals and a step one, $T=D-N_{\rm jump}$, giving \eqref{length}.
+\end{proof}
+
+\section{Realizing all balanced windings}
+First ignore the wrapping edge and find a block exchange passing through an alternating position. For $0\le t\le n$ the growing middle patterns are
+\[
+ E_t=\begin{cases}
+ \W^{n-t}(\W\B)^t\vac\B^{n-t},&t\ \hbox{even},\\
+ \W^{n-t}\vac(\W\B)^t\B^{n-t},&t\ \hbox{odd}.
+ \end{cases}
+\]
+From $E_t$ to $E_{t+1}$ make $t$ jumps and then one step, by white if $t$ is even and by black if it is odd. Indeed the hole goes across the alternating middle by the jumps, then one stone farther into the appropriate monochrome block. At $E_n$, $n$ jumps by white when $n$ is even and by black when $n$ is odd give the reflection of $E_n$. Undo the reflected first half in reverse order. Reflection and time reversal together preserve the legal directions. The result is the reflection of $E_0$, namely $\B^n\vac\W^n$. This never crosses the cut, and hence $A=B=0$.
+
+The key to nonminimal walks is a circuit available on any colour pattern where the frogs of the other colour are isolated. Freeze every black frog; the remaining $p+1$ stones carry all whites and the hole. Move the white from the preceding remaining stone clockwise into the hole: it crosses zero or one black frog and so makes a legal move. Do this $p+1$ times. The hole tours all these stones and returns to its initial stone; each white advances to the next white slot in cyclic order. The whites' total distance is $L$, so the circuit increases $A$ by one, $B$ by zero, and costs $p+1$ moves. When whites are isolated the reflected black-only circuit likewise increases $B$ by one and costs $q+1$ moves.
+
+At $E_n$ both colours are isolated on the ring, including across the cut. Insert $k+na$ white circuits and $\ell+nb$ black circuits there for arbitrary $a,b\ge0$, then finish the original path. Its later instructions use colours, not labels. This attains the prescribed windings, and \eqref{wind} identifies the intended offsets. Substituting $p=q=n$ into \eqref{length} shows that only the lengths in Theorem~\ref{balanced} occur, and that they all occur since any $h\ge0$ equals $a+b$ for some $a,b\ge0$.
+
+\section{Unequal populations}
+\begin{thm}\label{near}
+If $p=q+1$, all $a,b\ge0$ in \eqref{wind} are independently possible. For fixed $k,\ell$ the exact spectrum is
+\[
+ pq+p+q+(p+1)k+(q+1)\ell+p(p+1)a+q(q+1)b,\qquad a,b\in\Nzero .
+\]
+The case $q=p+1$ follows by reflection and interchange of colours.
+\end{thm}
+\begin{proof}
+For the balanced linear half-path with $q$ frogs of each colour, either alternating endpoint $(\W\B)^q\vac$ or $\vac(\W\B)^q$ is available: reflection followed by swapping colours preserves the initial word and interchanges those two endpoints. Freeze one leading white; on the $2q+1$ other stones use the half-path to reach $\W\vac(\W\B)^q$. Both colours are isolated on this ring. Insert $k+pa$ white circuits and $\ell+qb$ black circuits. Return to the underlying zero-winding path by making $q$ black jumps, reaching $\W(\B\W)^q\vac=(\W\B)^q\W\vac$. Step the rightmost white, then make $q$ white jumps to reach $\vac(\B\W)^q\W$. Freeze the trailing extra white and undo the reflected half-path that ended in $(\W\B)^q\vac$ on the other stones. This reaches $\B^q\vac\W^p$. Outside the inserted circuits the wrapping edge was unused. Lemma~\ref{winding} gives both necessity and the length.
+\end{proof}
+For four whites and three blacks and unchanged block orders, the spectrum is $19+20a+12b$. For example $47$ is excluded despite being $19$ modulo $4$, while every $19+4t$ with $t\ge8$ is attained: $8,9,10$ are sums of threes and fives and one may then add three.
+
+\begin{thm}\label{single}
+For $q=1$ and $p\ge3$, the realizable winding pairs are precisely the nonnegative $(A,B)$ with $A\ge2B$. Thus for fixed white offset $k$ the spectrum consists of
+\[
+ 2p+1+(p+1)A+2B,\qquad A,B\in\Nzero,\quad A\ge2B,\quad A\equiv k\pmod p .
+\]
+\end{thm}
+\begin{proof}
+Let $d=[b-z]_L\in\{1,\ldots,L-1\}$ be the clockwise distance from the hole at $z$ to the sole black frog at $b$. The possible moves have the following effects, as read from the one or two stones next to the hole:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{white step}&d\mapsto d+1,\ 1\le d\le L-2&
+ \text{white jump}&L-1\mapsto1\\
+\text{black step}&1\mapsto L-1&
+ \text{black jump}&2\mapsto L-2 .
+\end{array}
+\]
+Write $D_W,D_B$ for cumulative distances travelled. Put $f(d)=d-1$ for $d=1,2$ and $f(d)=d-1-L$ for $d\ge3$. The four transitions show that $D_W-2D_B-f(d)$ stays fixed except for a white step $2\mapsto3$, when it increases by $L$ (here $L=p+2\ge5$). At the start $d=1$; at the finish $d=L-1$. Since $D_W=2p+LA$ and $D_B=p+1+LB$, subtraction at the endpoints gives
+\[
+ A-2B=\#\{\text{white steps }2\mapsto3\}\ge0 .
+\]
+
+At $d=1$, a black step followed by a white jump over it shifts both the hole and black frog one stone counterclockwise, returning to $d=1$. Repeat $L$ times: the colour pattern is restored, adding windings $(2,1)$. The isolated black also allows a white-only circuit adding $(1,0)$. Finally $p$ black-step/white-jump pairs and a last black step give the zero-winding block exchange, with the hole moving from its initial stone $p$ to $0$ after those pairs and ending at $1$ after the last step. Prepend $B$ closed operations of the first type and $A-2B$ of the second; these supply every specified valid pair before the final exchange. Equation~\eqref{length} now proves the claim.
+\end{proof}
+
+\paragraph{Checks and scope.}
+The proofs above are constructive and do not rely on enumeration. As cross-checks, direct breadth-first search of labelled positions verified every balanced minimum for $1\le n\le7$; exact-length layers for $1\le n\le5$ matched through three periods beyond the largest minimum. Direct replay checked 1140 constructed balanced paths. Independently of the winding formulas, bounded reachability checked every pair $0\le A,B\le10$ for $(p,q)=(q+1,q)$ with $1\le q\le5$ and for $(p,1)$ with $3\le p\le12$. No classification for other unequal populations or absolute historical priority is asserted.
+
+\paragraph{Formal verification.}
+A companion formalization in Lean~4.37.1 proves both directions of
+Theorems~\ref{balanced}, \ref{near} and~\ref{single} from moves on lists of
+individually labelled frogs and one hole. It checks the offset conventions
+in~\eqref{target} and covers both choices of the larger colour.
+For the original puzzle, it also shows that exchanging the colour blocks
+and swapping the two designated frogs, without prescribing other labels,
+gives exactly the lengths $118+42h$, $h\in\Nzero$.
+
+The three source modules compiled with warnings treated as errors.
+After module replay, the exported proofs of eleven statements were
+accepted by the paranoid kernel checker and by the independently
+implemented Lean-in-Lean checker (2,602 declarations in the exported
+dependency set). The axiom reports list only Lean's standard
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+These checks cover the stated regimes, not general unequal populations
+or historical priority.
+
+\paragraph{Provenance.}
+OpenAI assistants developed the arguments, drafted this manuscript and ran the computational checks in a human-directed research project. This is AI-generated work; independent human mathematical review is not claimed.
+\begin{thebibliography}{9}
+\bibitem{dud}H.~E. Dudeney, \emph{The Canterbury Puzzles and Other Curious Problems}, problem~48 and its solution, first issued 1907; expanded 1919 edition. \href{https://www.gutenberg.org/cache/epub/27635/pg27635-images.html}{Digitized text, Project Gutenberg.}
+\bibitem{wang}L.~Wang, X.~Wang, Y.~Wu and D.~Zhu, \emph{Complete solutions for a combinatorial puzzle in linear time} (2013), \href{https://arxiv.org/abs/1307.4543}{arXiv:1307.4543}.
+\bibitem{audit}Artificial Wasteland, \emph{I Have Not Counted Them: Dudeney's Canterbury Puzzles, Checked by a Program}, November 2026, checks 102--105. \href{https://artwaste.land/strata/i-have-not-counted-them/}{Online computational audit.}
+\bibitem{jand}V.~Jandhyala, \emph{The Merry Monks of Riddlewell}, problem~48, computational edition of \emph{The Canterbury Puzzles}. \href{https://vamshij.com/books/canterbury/read/4/}{Online edition.}
+\end{thebibliography}\end{document}

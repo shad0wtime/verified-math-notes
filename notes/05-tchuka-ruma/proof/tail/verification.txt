@@ -1,0 +1,17 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Sowing.startFreeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.exactCollisionDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.sharpLocalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Cutoff.feasible_iff_walk' depends on axioms: [propext, Quot.sound]
+'Sowing.Cutoff.compact_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Cutoff.linearBoardCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.history_sow' does not depend on any axioms
+'Sowing.Descents.stream_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.periodic_start_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.all_score_labels_have_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.uniform_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.descents_arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.predecessor_implies_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.increasing_uniform_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.eventually_increasing_uniform_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Descents.nonfinal_start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

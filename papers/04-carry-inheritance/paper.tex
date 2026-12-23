@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=.82in,bottom=.87in,left=.93in,right=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\author{Contributed by shad0wtime}
+\date{}
+\title{When carries of a reverse multiple fail to inherit digit reversal}
+\hypersetup{pdftitle={When carries of a reverse multiple fail to inherit digit reversal},pdfauthor={},pdfsubject={Mathematical research note; contributed by shad0wtime},pdfkeywords={palintiples, carry words, digit reversal, finite automata, Lean}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Holt asked whether equality of the upper multiplier and the lower base
+forces a whole family of reverse multiples to inherit digit reversal in
+its carry words. Two explicit numerals with the same parameters give
+opposite answers to the inheritance test, even allowing the lower
+multiplier to vary. Their carry words persist through an infinite
+arithmetic progression of upper bases. For arbitrary fixed upper and
+lower parameters we give a terminating finite-state criterion for
+inheritance of every member of the family. Both the infinite
+counterexample family and the unrestricted decision theorem are
+machine-checked in Lean.
+\end{abstract}
+
+\section{The inheritance question}
+Write \((d_{L-1},\ldots,d_0)_G\) for a numeral in base \(G\) with
+both outer digits nonzero. It is a \((k,G)\)-\emph{palintiple} if it
+equals \(k\) times the numeral with its digits reversed, where
+\(2\le k<G\). Let \(c_0,\ldots,c_L\) be the carries in this
+multiplication, with \(c_0=c_L=0\), so that
+\begin{equation}\label{col}
+ k d_{L-1-j}+c_j=d_j+G c_{j+1},\qquad 0\le j<L.
+\end{equation}
+The \emph{internal carry word} is
+\(w=(c_{L-1},c_{L-2},\ldots,c_1)\), \emph{highest column first}.
+Only the imposed boundary zeros are omitted. A word with a zero outer
+digit is not treated as a shorter reverse multiple.
+
+If some upper palintiple has, as its carry word, the digits of an
+\((m,b)\)-palintiple, must every \((k,G)\)-palintiple have this
+property? Holt gave a counterexample for \(k\ne b\) and asked whether
+\(k=b\) suffices \cite[\S7.1, p.~17]{holt}. Equality ensures that
+all upper carries are legal lower digits, since \(0\le c_j\le k-1\).
+It does not ensure the lower multiplication.
+
+\begin{theorem}\label{bad}
+For \(m=577\), \(b=k=4781\) and every
+\(G=25{,}846{,}085+22{,}857{,}960\,t\) with \(t\ge0\) integral,
+there are two \((k,G)\)-palintiples such that one internal carry
+word is an \((m,b)\)-palintiple and the other is not a palintiple in
+base \(b\) for \emph{any} multiplier.
+\end{theorem}
+
+\section{Two exact witnesses}
+First take \(t=0\). The following lists are upper digits, from most to
+least significant; the line breaks in the second list are typographical.
+\[
+\begin{aligned}
+ A={}&(37842,15076875,23654402,7),\\
+ B={}&(37842,15093093,1875748,1666986,13332874,6300208,\\
+     &\quad 12332973,4974769,7699754,5974670,9025193,10607889,\\
+     &\quad 8025292,9266232,25208569,23654405,7).
+\end{aligned}
+\]
+All digits are nonnegative and less than \(G\). Applying \eqref{col}
+gives the two complete high-to-low internal carry words
+\[
+\begin{aligned}
+ u={}&(4375,2788,7),\\
+ v={}&(4375,4663,1714,1484,1962,1669,1105,1424,920,2281,\\
+     &\quad 1165,2466,308,346,2791,7).
+\end{aligned}
+\]
+These lists are certificates for both upper products: start at zero,
+read \(A\) or \(B\) from left to right, multiply each digit by 4781
+and add the current carry. The successive remainders modulo
+25,846,085 are the given digit list read right to left; the successive
+quotients are respectively \(u\) or \(v\) read right to left,
+followed by zero. Equivalently substitute the displayed integers
+directly in \eqref{col}. For instance, both first columns satisfy
+\(4781\cdot37842=7+7\cdot25{,}846{,}085\).
+
+The three columns of the lower multiplication for \(u\) are
+\begin{align*}
+ 577\cdot4375 &=4781\cdot528+7,\\
+ 577\cdot2788+528 &=4781\cdot336+2788,\\
+ 577\cdot7+336 &=4375 .
+\end{align*}
+For \(v\), the first column is the same but the second gives
+\(577\cdot4663+528=4781\cdot562+4157\), whereas the required
+output is \(2791\). No other multiplier repairs the failure.
+Indeed the units column requires \(4375m'\equiv7\pmod{4781}\),
+so \(625m'\equiv1\pmod{683}\), or \(m'\equiv577\pmod{683}\)
+since \(625\cdot577=683\cdot528+1\).
+The highest column gives \(7m'\le4375\), hence \(m'\le625\).
+The only possible positive multiplier is \(577\).
+
+More generally, for any proposed lower word with leading digit
+\(p>0\), last digit \(q>0\) and base \(b\), the two outer columns give
+\begin{equation}\label{outer}
+ m' p\equiv q\pmod b,\qquad 0\le p-m'q\le m'-1.
+\end{equation}
+If \(e=\gcd(p,b)\nmid q\), no such multiplier exists. Otherwise
+\(e\le q\); possible multipliers in the first congruence are spaced by
+\(b/e\), while every positive candidate satisfies \(m'\le p/q<b/e\).
+There is at most one. This test is necessary, not sufficient, as \(v\)
+illustrates.
+
+\begin{lemma}[Fixed-carry lift]\label{lift}
+Given a \((k,G)\)-palintiple with carries \(c_j\), put \(D=k^2-1\)
+and \(B_j=k c_{L-j}+c_{j+1}\). For every \(t\ge0\) the digits
+\(d_j+tB_j\) in base \(G+tD\) are a \((k,G+tD)\)-palintiple
+with exactly the same carries.
+\end{lemma}
+\begin{proof}
+Since \(0\le B_j\le D\), the new digits are in range and the outside
+digits remain positive. Moreover
+\(kB_{L-1-j}-B_j=Dc_{j+1}\). Multiplying by \(t\) and adding to
+\eqref{col} proves every transformed column equation.
+\end{proof}
+Here \(4781^2-1=22{,}857{,}960\). Apply the lemma to \(A,B\)
+simultaneously. This proves Theorem~\ref{bad}.
+
+\section{An exact test for a whole parameter family}
+There is also a finite decision procedure for the general fixed-parameter
+question. The construction is in the same outside-in tradition as
+Young graphs \cite{sloane,kendrick}; it recognizes the \emph{simultaneous}
+upper-carry/lower-digit condition. It gives no short divisibility
+characterization, and does not assume \(k=b\).
+
+\begin{theorem}\label{decision}
+For fixed \(2\le k<G\) and \(2\le m<b\), it is decidable whether every
+internal carry word of a \((k,G)\)-palintiple is an \((m,b)\)-palintiple.
+Apart from a distinguished start state, at most \(k^2(m^2+1)\) states
+suffice. One can also test whether any positive instance exists.
+\end{theorem}
+\begin{proof}
+Read a proposed nonempty upper carry word from both ends at once:
+read successive pairs \(p,q\) (high, low), followed by an optional
+single central carry \(x\). Every symbol is in \([0,k-1]\). The
+upper state \((a,z)\), initially \((0,0)\), consists of the known
+outer high \emph{outgoing} and low \emph{incoming} carries. Given
+next inward carries \(p,q\), \eqref{col} at the two ends forces
+\[
+ d_{\rm low}=\frac{G(ka+q)-(kp+z)}{k^2-1},\qquad
+ d_{\rm high}=\frac{G(kq+a)-(kz+p)}{k^2-1}.
+\]
+Reject this upper transition unless both are integer digits and,
+at the first step only, both are nonzero. Otherwise move to \((p,q)\).
+The formulas are obtained by solving the two column equations as
+a linear system, so they are sufficient as well as necessary.
+
+Independently, the lower state \((u,v)\), initially \((0,0)\),
+is its low incoming and high outgoing carry. A read pair \(p,q\)
+acts as lower high and low \emph{digits}. Require \(p,q<b\), positive
+on the first step, and form
+\[
+ u'=(mp+u-q)/b,\qquad v'=p+bv-mq.
+\]
+Require \(u',v'\) to be integers in \([0,m-1]\). On success the new
+state is \((u',v')\); on failure the lower state becomes permanently
+\(\bot\). A failed lower step does \emph{not} terminate upper
+exploration; such a path may be precisely the required counterexample.
+
+The end tests distinguish the two possible parities:
+\begin{itemize}
+\item If no single carry remains, at least one pair must have been
+read. The upper number has one central column, so upper acceptance
+requires \((Ga-z)/(k-1)\) to be an integer digit in \([0,G-1]\).
+The lower word has even length; it is accepted if its state is not
+\(\bot\) and \(u=v\).
+\item If a single carry \(x\) remains, the upper number has an even
+number of columns. Test the upper pair formulas once with \(p=q=x\),
+including the nonzero-outer-digit test if still at the start. No
+further upper condition remains. For the lower word test \(x<b\),
+and \(x>0\) if this is its only digit. Lower acceptance requires a
+live lower state and \(mx+u=x+bv\).
+\end{itemize}
+Thus every accepting upper path gives exactly its forced upper
+digits, even at the middle, and every upper palintiple occurs on
+such a path by reading its actual carries. The lower tests are exactly
+the corresponding lower column equations. Explore the finite
+reachable state graph, storing a start flag only for the distinguished
+initial state. After the first pair the upper coordinate has \(k^2\)
+possible values; the lower one has \(m^2\) pairs and \(\bot\).
+Every family member inherits if and only if no reachable termination
+accepts the upper word while rejecting the lower one. A reachable
+joint acceptance instead tests existence. A predecessor chain supplies
+explicit witnessing digits if desired.
+\end{proof}
+
+
+\clearpage
+\section*{Machine-checked certificate}
+A separate Lean~4.37.1 formalization (\texttt{Std} only) verifies
+Theorem~\ref{bad} for every nonnegative integer shift, including both
+actual numeral products, their complete carry words, and the absence of
+\emph{any} lower multiplier for the second word. It derives the carries
+by Euclidean division from ordinary positional-number equality. It also
+verifies the unrestricted lift in Lemma~\ref{lift} and the outside-digit
+uniqueness assertion in Section~2.
+
+For Theorem~\ref{decision}, the formalization proves equivalence between
+the finite-state language and the actual numeral-and-carry condition,
+including both stopping parities and all admissible lengths. Constructive
+decision procedures for universality and positive existence use the
+enumeration of at most \(1+k^2(m^2+1)\) states. The proof is not a
+bounded enumeration of numeral lengths.
+
+All eleven proof modules compiled with warnings treated as errors.
+The dependency-closed export of 23 named declarations passed
+\texttt{leanchecker-paranoid} and the independent \texttt{lean4lean}
+checker (4,092 declarations in the latter replay). No custom axioms
+or placeholder proofs are used; the axiom inventories contain only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The reproducible source and actual replay transcript are provided
+separately from the TeX manuscript.
+
+\section*{Research provenance}
+AI systems found and checked the witnesses, developed the arguments,
+formalized the mathematical results, and drafted this text in response to a human-directed research brief.
+The finite examples are given in full so that their arithmetic can
+be checked without the search. No external human peer review or claim of worldwide priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{holt} B.~V. Holt, Derived palintiple families and their
+palinomials, \emph{Integers} \textbf{16} (2016), A27,
+especially equation~(1) and \S7.1.
+\href{https://math.colgate.edu/~integers/q27/q27.pdf}{Publisher's PDF}.
+\bibitem{sloane} N.~J.~A. Sloane, 2178 and all that, \emph{Fibonacci Quart.}
+\textbf{52} (2014), 99--120.
+\href{https://www.fq.math.ca/Abstracts/52-2/sloane.pdf}{Publisher's PDF}.
+\bibitem{kendrick} L.~H. Kendrick, Young graphs: 1089 et al.,
+\emph{J. Integer Seq.} \textbf{18} (2015), Article 15.9.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL18/Kendrick/ken1.pdf}{Publisher's PDF}.
+\end{thebibliography}
+\end{document}
+

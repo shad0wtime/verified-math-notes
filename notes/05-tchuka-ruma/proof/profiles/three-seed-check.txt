@@ -1,0 +1,52 @@
+Layer checks (UTC); the next module was started only after the previous exited successfully:
+19:29:50 Seed3L01.lean
+19:29:51 Seed3L02.lean
+19:29:51 Seed3L03.lean
+19:29:52 Seed3L04.lean
+19:29:53 Seed3L05.lean
+19:29:56 Seed3L06.lean
+19:30:05 Seed3L07.lean
+19:30:19 Seed3L08.lean
+19:30:46 Seed3L09.lean
+19:32:01 Seed3L10.lean
+19:33:46 Seed3L11.lean
+19:35:49 Seed3L12.lean
+19:37:44 Seed3L13.lean
+19:40:19 Previous monolithic score-13 run exhausted process memory before certification; restarting record with independently checked slices.
+19:40:31 passed Seed3L13Slice01.lean
+19:40:32 passed Seed3L13Slice00.lean
+19:40:35 passed Seed3L13Slice02.lean
+19:40:37 passed Seed3L13Slice03.lean
+19:40:42 passed Seed3L13Slice04.lean
+19:40:44 passed Seed3L13Slice05.lean
+19:40:49 passed Seed3L13Slice06.lean
+19:40:52 passed Seed3L13Slice07.lean
+19:40:58 passed Seed3L13Slice08.lean
+19:41:02 passed Seed3L13Slice09.lean
+19:41:07 passed Seed3L13Slice10.lean
+19:41:08 passed Seed3L13Slice11.lean
+19:41:16 passed Seed3L13Slice12.lean
+19:41:17 passed Seed3L13Slice13.lean
+19:41:23 passed Seed3L13Slice14.lean
+19:41:23 passed Seed3L13Slice16.lean
+19:41:24 passed Seed3L13Slice15.lean
+19:41:24 Seed3L13.lean
+19:41:25 Seed3L14.lean
+'Sowing.Packed.Seed3.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Distance certificates and complete profile:
+19:36:04 Min3L01.lean
+19:36:05 Min3L02.lean
+19:36:06 Min3L03.lean
+19:36:06 Min3L04.lean
+19:36:07 Min3L05.lean
+19:36:09 Min3L06.lean
+19:36:12 Min3L07.lean
+19:36:16 Min3L08.lean
+19:36:27 Min3L09.lean
+19:36:37 Min3L10.lean
+19:36:46 Min3L11.lean
+19:37:47 Min3L12.lean
+19:41:27 Min3L13.lean
+'Sowing.Packed.Seed3.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile3.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.log.tmp
+.DS_Store
+Thumbs.db

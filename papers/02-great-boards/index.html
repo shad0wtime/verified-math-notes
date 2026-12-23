@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universality of the Great Peg-Solitaire Boards — Verified Math Notes</title>
+<meta name="description" content="Every centered Great board with n ≥ 5 rings (4n + 1 holes) permits every ordered pair of starting vacancy and final peg.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="../../index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="../../index.html#verified">Verified results</a></li>
+<li><a href="../../index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="../../REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="shell">
+<article>
+<header class="paper-head">
+<p class="breadcrumb"><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> / <a href="../../index.html#verified">Verified results</a> / 02</p>
+<p class="kicker">Peg solitaire · Research note 02</p>
+<h1>Universality of the Great Peg-Solitaire Boards</h1>
+<p class="meta">Contributed by <strong>shad0wtime</strong> · AI-assisted research under the contributor’s direction.</p>
+<p class="short">Any starting vacancy, any last peg.</p>
+<span class="badge">Main result · Lean verified</span>
+<p class="lede">Choose the empty hole; then name any hole, even the same one, on which the last peg must finish. On every centered Great board with at least 21 holes, both choices can be honored.</p>
+<div class="actions"><a href="paper.pdf" class="primary">Read PDF</a><a href="paper.tex">LaTeX source (.tex)</a><a href="proof/Great/KernelTheorem.lean">Lean entry point (.lean)</a></div>
+</header>
+<div class="paper-body">
+<section aria-labelledby="result-title">
+<h2 id="result-title">The result</h2>
+<div class="claim"><p>On the centered Great board Gₙ with n ≥ 5 rings and 4n + 1 holes, choose any holes s and t. Starting with all holes except s occupied, a finite sequence of ordinary drawn-line jumps ends with exactly one peg, at t. The holes s and t may coincide.</p></div>
+<h2>What is verified</h2>
+<p>The proof joins ten rings at a time, starting from ten finite base boards. Lean verifies the drawn-line move equivalence and the induction. It checks 18,134 labeled certificate paths comprising 775,530 jumps; those are finite witnesses, not a limit on board size. A separate written corollary about arbitrary centerless annuli of 10k rings is not part of the formal theorem.</p>
+<p>Named Lean declaration: <code>Great.greatUniversalOnDrawing</code> · <a href="proof/Great/KernelTheorem.lean">Source file</a></p>
+</section>
+<section aria-labelledby="context-title">
+<h2 id="context-title">Credit and context</h2>
+<p>George I. Bell described the Great boards and conjectured universality for this range. This work supplies a constructive proof of his question.</p>
+<ul class="linklist"><li><a href="https://www.gibell.net/pegsolitaire/index.html#gridless">George I. Bell, Great boards in peg solitaire</a></li><li><a href="https://www.puzzlemad.co.uk/2021/05/the-brietenbach-singularity.html">Bell’s discussion of universality (2021 comments on The Breitenbach Singularity)</a></li></ul>
+<p class="meta">Further references are included in the manuscript. The proof record does not establish worldwide priority.</p>
+</section>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Proof sources and evidence</h2>
+<ul class="linklist"><li><a href="proof/Great/Model.lean">Rules and certificate soundness</a></li><li><a href="proof/verification.txt">Recorded checker output</a></li><li><a href="checks/verify_routes.py">Finite route replay (Python; takes the TeX file as input)</a></li></ul>
+<p class="meta">For exact toolchain and build instructions, see the <a href="../../REPRODUCE.md">reproduction guide</a>. The file list below links to the raw individual modules, rather than relying on a web server’s directory listings.</p>
+<details class="files"><summary>Browse all additional files for this work</summary><ul class="tree-list"><li><details><summary>checks/ <span class="meta">(1 files)</span></summary><ul class="tree-list"><li><a href="checks/verify_routes.py">verify_routes.py</a></li></ul></details></li><li><details><summary>proof/ <span class="meta">(27 files)</span></summary><ul class="tree-list"><li><details><summary>Great/ <span class="meta">(23 files)</span></summary><ul class="tree-list"><li><a href="proof/Great/Coordinates.lean">Coordinates.lean</a></li><li><a href="proof/Great/Cut.lean">Cut.lean</a></li><li><a href="proof/Great/Drawing.lean">Drawing.lean</a></li><li><a href="proof/Great/Frame.lean">Frame.lean</a></li><li><a href="proof/Great/Growth.lean">Growth.lean</a></li><li><a href="proof/Great/JoinBase.lean">JoinBase.lean</a></li><li><a href="proof/Great/JoinMixed.lean">JoinMixed.lean</a></li><li><a href="proof/Great/JoinShell.lean">JoinShell.lean</a></li><li><a href="proof/Great/KB10.lean">KB10.lean</a></li><li><a href="proof/Great/KB11.lean">KB11.lean</a></li><li><a href="proof/Great/KB12.lean">KB12.lean</a></li><li><a href="proof/Great/KB13.lean">KB13.lean</a></li><li><a href="proof/Great/KB14.lean">KB14.lean</a></li><li><a href="proof/Great/KB5.lean">KB5.lean</a></li><li><a href="proof/Great/KB6.lean">KB6.lean</a></li><li><a href="proof/Great/KB7.lean">KB7.lean</a></li><li><a href="proof/Great/KB8.lean">KB8.lean</a></li><li><a href="proof/Great/KB9.lean">KB9.lean</a></li><li><a href="proof/Great/KClear.lean">KClear.lean</a></li><li><a href="proof/Great/KernelCore.lean">KernelCore.lean</a></li><li><a href="proof/Great/KernelTheorem.lean">KernelTheorem.lean</a></li><li><a href="proof/Great/KShell.lean">KShell.lean</a></li><li><a href="proof/Great/Model.lean">Model.lean</a></li></ul></details></li><li><a href="proof/coordinate_audit.py">coordinate_audit.py</a></li><li><a href="proof/lean-toolchain">lean-toolchain</a></li><li><a href="proof/verification.txt">verification.txt</a></li><li><a href="proof/verify.sh">verify.sh</a></li></ul></details></li></ul></details>
+<p><a href="../../downloads/proof-sources.zip">Download the collection’s complete proof-source ZIP</a></p>
+</section>
+</div></article></main>
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> · <a href="../../REPRODUCE.md">Reproduction guide</a> · <a href="../../downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second-Largest Carpet in Dudeney’s Five Crescents of Byzantium — Verified Math Notes</title>
+<meta name="description" content="The runner-up area is 29 across four symmetry classes (32 labeled layouts). Lean certifies constructions and the fixed-orientation theorem; global exclusions use exact arithmetic outside Lean.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="../../index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="../../index.html#verified">Verified results</a></li>
+<li><a href="../../index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="../../REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="shell">
+<article>
+<header class="paper-head">
+<p class="breadcrumb"><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> / <a href="../../index.html#partial">Mixed-evidence notes</a> / 07</p>
+<p class="kicker">Exact geometric optimization · Research note 07</p>
+<h1>The Second-Largest Carpet in Dudeney’s Five Crescents of Byzantium</h1>
+<p class="meta">Contributed by <strong>shad0wtime</strong> · AI-assisted research under the contributor’s direction.</p>
+<p class="short">With Dudeney’s winner set aside, how large a square still fits?</p>
+<span class="badge partial">Partially formalized</span>
+<p class="lede">The best nonwinning five-queen layouts on an 8 × 8 board fit a square of area 29. Four layouts remain up to symmetry. An exact external census is essential to this all-angle conclusion.</p>
+<div class="actions"><a href="paper.pdf" class="primary">Read PDF</a><a href="paper.tex">LaTeX source (.tex)</a><a href="proof/Main.lean">Lean entry point (.lean)</a></div>
+</header>
+<div class="paper-body">
+<section aria-labelledby="result-title">
+<h2 id="result-title">The result</h2>
+<div class="claim partial"><p>Mark five unit tiles that cover the 8 × 8 board by queen lines; a square carpet may touch their boundaries but not overlap their interiors. Across layouts the largest optimum is Dudeney’s 32. Excluding the winning orbit, the largest optimum is 29, attained by exactly four symmetry classes, or 32 labeled marked layouts.</p></div>
+<h2>What is verified</h2>
+<p>Lean verifies the 32 actual area-29 constructions, the fixed-orientation classification at every center, and arbitrary-angle separation and normalization. The global upper bound 29, exclusion of all other possible orientations, and the global winner bound and uniqueness require an external exact-arithmetic census. Lean’s global reduction has an explicit finite-census premise, not a proof of that premise.</p>
+<p>Named Lean declaration: <code>Crescents.classified_fixed_orientation</code> · <a href="proof/Main.lean">Source file</a></p>
+</section>
+<section aria-labelledby="context-title">
+<h2 id="context-title">Credit and context</h2>
+<p>Henry E. Dudeney gave the area-32 winner in Amusements in Mathematics, problem 312. Here “second-largest” ranks optimized marked layouts up to the winning orbit; it does not rank continuously varying placements on one fixed layout.</p>
+<ul class="linklist"><li><a href="https://www.gutenberg.org/files/16713/16713-h/16713-h.htm">H. E. Dudeney, Amusements in Mathematics, problem 312 and solution (1917)</a></li></ul>
+<p class="meta">Further references are included in the manuscript. The proof record does not establish worldwide priority.</p>
+</section>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Proof sources and evidence</h2>
+<ul class="linklist"><li><a href="proof/Reduction.lean">Conditional all-angle reduction</a></li><li><a href="proof/verify_boxes.py">Independent dyadic census (Python)</a></li><li><a href="proof/paper_checks/check_runner_up.py">Paper’s exact runner-up check</a></li><li><a href="proof/paper_checks/check_winner.py">Paper’s exact winner check</a></li></ul>
+<p class="meta">For exact toolchain and build instructions, see the <a href="../../REPRODUCE.md">reproduction guide</a>. The file list below links to the raw individual modules, rather than relying on a web server’s directory listings.</p>
+<details class="files"><summary>Browse all additional files for this work</summary><ul class="tree-list"><li><details><summary>proof/ <span class="meta">(78 files)</span></summary><ul class="tree-list"><li><details><summary>paper_checks/ <span class="meta">(4 files)</span></summary><ul class="tree-list"><li><a href="proof/paper_checks/check_runner_up.py">check_runner_up.py</a></li><li><a href="proof/paper_checks/check_winner.py">check_winner.py</a></li><li><a href="proof/paper_checks/runner_output.txt">runner_output.txt</a></li><li><a href="proof/paper_checks/winner_output.txt">winner_output.txt</a></li></ul></details></li><li><details><summary>tests/ <span class="meta">(52 files)</span></summary><ul class="tree-list"><li><a href="proof/tests/At0.lean">At0.lean</a></li><li><a href="proof/tests/At1.lean">At1.lean</a></li><li><a href="proof/tests/At10.lean">At10.lean</a></li><li><a href="proof/tests/At11.lean">At11.lean</a></li><li><a href="proof/tests/At12.lean">At12.lean</a></li><li><a href="proof/tests/At13.lean">At13.lean</a></li><li><a href="proof/tests/At14.lean">At14.lean</a></li><li><a href="proof/tests/At15.lean">At15.lean</a></li><li><a href="proof/tests/At16.lean">At16.lean</a></li><li><a href="proof/tests/At17.lean">At17.lean</a></li><li><a href="proof/tests/At18.lean">At18.lean</a></li><li><a href="proof/tests/At19.lean">At19.lean</a></li><li><a href="proof/tests/At2.lean">At2.lean</a></li><li><a href="proof/tests/At20.lean">At20.lean</a></li><li><a href="proof/tests/At21.lean">At21.lean</a></li><li><a href="proof/tests/At22.lean">At22.lean</a></li><li><a href="proof/tests/At23.lean">At23.lean</a></li><li><a href="proof/tests/At24.lean">At24.lean</a></li><li><a href="proof/tests/At25.lean">At25.lean</a></li><li><a href="proof/tests/At26.lean">At26.lean</a></li><li><a href="proof/tests/At27.lean">At27.lean</a></li><li><a href="proof/tests/At28.lean">At28.lean</a></li><li><a href="proof/tests/At29.lean">At29.lean</a></li><li><a href="proof/tests/At3.lean">At3.lean</a></li><li><a href="proof/tests/At30.lean">At30.lean</a></li><li><a href="proof/tests/At31.lean">At31.lean</a></li><li><a href="proof/tests/At32.lean">At32.lean</a></li><li><a href="proof/tests/At33.lean">At33.lean</a></li><li><a href="proof/tests/At34.lean">At34.lean</a></li><li><a href="proof/tests/At35.lean">At35.lean</a></li><li><a href="proof/tests/At36.lean">At36.lean</a></li><li><a href="proof/tests/At37.lean">At37.lean</a></li><li><a href="proof/tests/At38.lean">At38.lean</a></li><li><a href="proof/tests/At39.lean">At39.lean</a></li><li><a href="proof/tests/At4.lean">At4.lean</a></li><li><a href="proof/tests/At40.lean">At40.lean</a></li><li><a href="proof/tests/At41.lean">At41.lean</a></li><li><a href="proof/tests/At42.lean">At42.lean</a></li><li><a href="proof/tests/At43.lean">At43.lean</a></li><li><a href="proof/tests/At44.lean">At44.lean</a></li><li><a href="proof/tests/At45.lean">At45.lean</a></li><li><a href="proof/tests/At46.lean">At46.lean</a></li><li><a href="proof/tests/At47.lean">At47.lean</a></li><li><a href="proof/tests/At48.lean">At48.lean</a></li><li><a href="proof/tests/At49.lean">At49.lean</a></li><li><a href="proof/tests/At5.lean">At5.lean</a></li><li><a href="proof/tests/At50.lean">At50.lean</a></li><li><a href="proof/tests/At51.lean">At51.lean</a></li><li><a href="proof/tests/At6.lean">At6.lean</a></li><li><a href="proof/tests/At7.lean">At7.lean</a></li><li><a href="proof/tests/At8.lean">At8.lean</a></li><li><a href="proof/tests/At9.lean">At9.lean</a></li></ul></details></li><li><a href="proof/AllAngles.lean">AllAngles.lean</a></li><li><a href="proof/Arrangement.lean">Arrangement.lean</a></li><li><a href="proof/boxes.json">boxes.json</a></li><li><a href="proof/boxes.log">boxes.log</a></li><li><a href="proof/clean_replay.log">clean_replay.log</a></li><li><a href="proof/Examples.lean">Examples.lean</a></li><li><a href="proof/Finite.lean">Finite.lean</a></li><li><a href="proof/Fixed.lean">Fixed.lean</a></li><li><a href="proof/Geometry.lean">Geometry.lean</a></li><li><a href="proof/Main.lean">Main.lean</a></li><li><a href="proof/Normalization.lean">Normalization.lean</a></li><li><a href="proof/Octagon.lean">Octagon.lean</a></li><li><a href="proof/Reduction.lean">Reduction.lean</a></li><li><a href="proof/Rigidity.lean">Rigidity.lean</a></li><li><a href="proof/search_box.py">search_box.py</a></li><li><a href="proof/Symmetries.lean">Symmetries.lean</a></li><li><a href="proof/Transfer.lean">Transfer.lean</a></li><li><a href="proof/verification.txt">verification.txt</a></li><li><a href="proof/verify.sh">verify.sh</a></li><li><a href="proof/verify_boxes.py">verify_boxes.py</a></li><li><a href="proof/verify_centres.py">verify_centres.py</a></li><li><a href="proof/Vertices.lean">Vertices.lean</a></li></ul></details></li></ul></details>
+<p><a href="../../downloads/proof-sources.zip">Download the collection’s complete proof-source ZIP</a></p>
+</section>
+</div></article></main>
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> · <a href="../../REPRODUCE.md">Reproduction guide</a> · <a href="../../downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>

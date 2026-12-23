@@ -1,0 +1,4 @@
+Nonwinning 5-queen sets: 4856
+Independently replayed closed leaves: 904 maximum depth: 16
+Distinct possible-option lists: 382
+Each was checked against every eligible five-mark set, not just inherited candidates.

@@ -1,0 +1,5 @@
+Five-queen coverings: 4860
+Centered diamond configurations: [(1, 8, 47, 54, 61), (2, 9, 16, 55, 62), (5, 14, 23, 48, 57), (6, 15, 40, 49, 58)]
+Closed parameter boxes excluded: 186
+Subdivisions by leaf depth: [(3, 1), (4, 4), (6, 6), (7, 13), (8, 65), (9, 86), (10, 5), (11, 6)]
+Every tilt and every center excluded except the unique diamond family.

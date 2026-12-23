@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified Math Notes — Mathematical research and Lean proofs</title>
+<meta name="description" content="Seven mathematical research notes with downloadable manuscripts, formal Lean sources and precisely scoped verification claims.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="index.html#verified">Verified results</a></li>
+<li><a href="index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+
+<main id="main" class="shell">
+<section class="hero">
+<p class="kicker">Contributed by shad0wtime · Formal verification in Lean 4.37.1</p>
+<h1>Seven questions in discrete mathematics.</h1>
+<p class="lede">Why do the carries in 4 × 2178 = 8712 read the same backwards? Why can Dudeney’s frogs finish in 118 moves or 160, but never in between? Five papers have Lean proofs of their main results. Two further notes say exactly where formal verification stops.</p>
+<div class="actions"><a href="papers/01-carry-symmetry/paper.pdf" class="primary">Read the carry-symmetry paper</a><a href="#verified">Browse the results</a><a href="downloads/proof-sources.zip">Download proof sources (ZIP)</a><a href="REPRODUCE.md">Reproduce the checks</a></div>
+<p class="scope-note">Every paper includes its PDF and LaTeX source, named formal declarations where applicable, and available verification evidence. Claims of novelty are provisional; no peer review, venue publication or independent human authorship is implied.</p>
+</section>
+<section id="verified" class="section" aria-labelledby="verified-title">
+<p class="kicker">Five papers</p><h2 id="verified-title">Main theorems verified in Lean</h2>
+<p>Each paper’s headline theorem has a machine-checked Lean proof. The individual pages state what was proved and identify any additional claims or corollaries that are not formally certified.</p>
+<ol class="list"><li class="card"><span class="ordinal" aria-hidden="true">01</span><div><span class="badge">Main result · Lean verified</span><span class="field">Digit reversal</span><h3><a href="papers/01-carry-symmetry/index.html">The Carry-Symmetry Law for Digit-Reversing Multiplication</a></h3><p class="result">An existing positive base-b reverse multiple with multiplier m has symmetric incoming carries exactly when m + 1 divides b.</p><div class="actions"><a href="papers/01-carry-symmetry/paper.pdf" class="primary">Read PDF</a><a href="papers/01-carry-symmetry/index.html">Theorem &amp; proof files</a><a href="papers/01-carry-symmetry/proof/PositionalNumerals.lean">Lean entry point</a></div></div></li><li class="card"><span class="ordinal" aria-hidden="true">02</span><div><span class="badge">Main result · Lean verified</span><span class="field">Peg solitaire</span><h3><a href="papers/02-great-boards/index.html">Universality of the Great Peg-Solitaire Boards</a></h3><p class="result">Every centered Great board with n ≥ 5 rings (4n + 1 holes) permits every ordered pair of starting vacancy and final peg.</p><div class="actions"><a href="papers/02-great-boards/paper.pdf" class="primary">Read PDF</a><a href="papers/02-great-boards/index.html">Theorem &amp; proof files</a><a href="papers/02-great-boards/proof/Great/KernelTheorem.lean">Lean entry point</a></div></div></li><li class="card"><span class="ordinal" aria-hidden="true">03</span><div><span class="badge">Main result · Lean verified</span><span class="field">Enumerative combinatorics</span><h3><a href="papers/03-frustrated-parking/index.html">Comparisons and Lucky Cars in Frustrated Parking Functions</a></h3><p class="result">A binomial product counts required rises, ties and lucky cars in the original preference word, summed over initially occupied layouts. A transfer formula handles exact comparison and luck patterns.</p><div class="actions"><a href="papers/03-frustrated-parking/paper.pdf" class="primary">Read PDF</a><a href="papers/03-frustrated-parking/index.html">Theorem &amp; proof files</a><a href="papers/03-frustrated-parking/proof/Compact.lean">Lean entry point</a></div></div></li><li class="card"><span class="ordinal" aria-hidden="true">04</span><div><span class="badge">Main result · Lean verified</span><span class="field">Digit reversal</span><h3><a href="papers/04-carry-inheritance/index.html">When Carries of a Reverse Multiple Fail to Inherit Digit Reversal</a></h3><p class="result">The upper multiplier equaling the lower base does not force every carry word to inherit digit reversal; a finite-state test decides inheritance for fixed parameters at all lengths.</p><div class="actions"><a href="papers/04-carry-inheritance/paper.pdf" class="primary">Read PDF</a><a href="papers/04-carry-inheritance/index.html">Theorem &amp; proof files</a><a href="papers/04-carry-inheritance/proof/AllResults.lean">Lean entry point</a></div></div></li><li class="card"><span class="ordinal" aria-hidden="true">06</span><div><span class="badge">Main result · Lean verified</span><span class="field">Circular movement puzzles</span><h3><a href="papers/06-frogs-ring/index.html">The Length Spectrum of the Frogs’ Ring</a></h3><p class="result">For Dudeney’s 12 frogs the exact length set is 118 + 42h for integers h ≥ 0; the paper also classifies balanced, near-balanced and singleton-opponent populations.</p><div class="actions"><a href="papers/06-frogs-ring/paper.pdf" class="primary">Read PDF</a><a href="papers/06-frogs-ring/index.html">Theorem &amp; proof files</a><a href="papers/06-frogs-ring/proof/FrogsRing.lean">Lean entry point</a></div></div></li></ol>
+</section>
+<section id="partial" class="section" aria-labelledby="partial-title">
+<p class="kicker">Two notes with mixed evidence</p><h2 id="partial-title">Partly formalized results</h2>
+<p>These notes combine substantial Lean proofs with other evidence. In particular, a global theorem or an all-length classification is not described as fully Lean-certified when part of its proof remains external.</p>
+<ol class="list"><li class="card"><span class="ordinal" aria-hidden="true">05</span><div><span class="badge partial">Partially formalized</span><span class="field">Relay-sowing solitaire</span><h3><a href="notes/05-tchuka-ruma/index.html">Scoring Bounds for Non-Wrapping Tchuka Ruma</a></h3><p class="result">For k = 1, 2, 3 the all-length maxima 7, 15, 13 first occur at 11, 20, 24 pits; Lean checks all three profiles. The four-seed result (26 at 35 pits) has mixed evidence.</p><div class="actions"><a href="notes/05-tchuka-ruma/paper.pdf" class="primary">Read PDF</a><a href="notes/05-tchuka-ruma/index.html">Theorem &amp; proof files</a><a href="notes/05-tchuka-ruma/proof/profiles/Profile3.lean">Lean entry point</a></div></div></li><li class="card"><span class="ordinal" aria-hidden="true">07</span><div><span class="badge partial">Partially formalized</span><span class="field">Exact geometric optimization</span><h3><a href="notes/07-five-crescents/index.html">The Second-Largest Carpet in Dudeney’s Five Crescents of Byzantium</a></h3><p class="result">The runner-up area is 29 across four symmetry classes (32 labeled layouts). Lean certifies constructions and the fixed-orientation theorem; global exclusions use exact arithmetic outside Lean.</p><div class="actions"><a href="notes/07-five-crescents/paper.pdf" class="primary">Read PDF</a><a href="notes/07-five-crescents/index.html">Theorem &amp; proof files</a><a href="notes/07-five-crescents/proof/Main.lean">Lean entry point</a></div></div></li></ol>
+</section>
+</main>
+
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="index.html">Collection index</a> · <a href="results.json">Machine-readable results</a> · <a href="REPRODUCE.md">Reproduction guide</a> · <a href="downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>

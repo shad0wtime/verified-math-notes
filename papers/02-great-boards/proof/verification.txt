@@ -1,0 +1,20 @@
+Official Lean 4.37.1, x86_64-unknown-linux-gnu, release commit 6be762c4573d467cf3159beda61a8e74cc269a36.
+Full finite replay: 16,530 labelled base routes, 1,600 shell routes, 4 clearing routes; 775,530 jumps altogether.
+
+PASS: coordinate_audit.py verified equality of every directed triple on G1 through G40; G40 has 161 holes and 624 directed jumps.
+
+'Great.KB5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KB14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.KShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.neutralK' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Great.greatUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Great.greatUniversalOnDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]

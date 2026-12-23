@@ -1,0 +1,19 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Sowing.lean
+Checking Collision.lean
+'Sowing.startFreeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.exactCollisionDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.sharpLocalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Padding.lean
+Checking Rectangle.lean
+Checking Hands.lean
+Checking Single.lean
+Checking Cutoff.lean
+'Sowing.Cutoff.feasible_iff_walk' depends on axioms: [propext, Quot.sound]
+'Sowing.Cutoff.compact_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Cutoff.linearBoardCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Consequences.lean
+'Sowing.Cutoff.exact_board_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Cutoff.unbounded_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sowing.Cutoff.feasibleAnywhere_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+All eight modules compiled successfully.

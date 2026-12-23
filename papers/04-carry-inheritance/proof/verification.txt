@@ -1,0 +1,97 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lean -DwarningAsError=true -o SymmetricCarries.olean SymmetricCarries.lean
+'SymmetricCarries.symmetric_forces_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.base_divisible_forces_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.symmetric_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.every_carry_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.carry_is_zero_or_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.adjacent_units_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.digits_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.unit_pair_gcd_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.exists_symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o PositionalNumerals.olean PositionalNumerals.lean
+'SymmetricCarries.one_digit_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.columns_imply_reversal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.reversal_product_gives_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.numeral_symmetric_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricCarries.numeral_carries_and_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o CarryInheritance.olean CarryInheritance.lean
+'CarryInheritance.columns_are_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.identified_carry_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.fixed_carry_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.actual_numeral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.columns_from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.witness_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.witness_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.good_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.bad_lower' depends on axioms: [propext, Classical.choice]
+'CarryInheritance.counterexample_in_every_lifted_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.equal_upper_multiplier_lower_base_not_sufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
++ lean -DwarningAsError=true -o Recognition.olean Recognition.lean
++ lean -DwarningAsError=true -o Segments.olean Segments.lean
++ lean -DwarningAsError=true -o Shells.olean Shells.lean
++ lean -DwarningAsError=true -o Automaton.olean Automaton.lean
++ lean -DwarningAsError=true -o NumeralLink.olean NumeralLink.lean
++ lean -DwarningAsError=true -o FamilyDecision.olean FamilyDecision.lean
+'CarryInheritance.Recognition.upper_pair_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.lower_next_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.reachDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.actual_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.reach_iff_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.familyQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.someInheritsDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.everyInheritsDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o OuterDigits.olean OuterDigits.lean
+'CarryInheritance.outer_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.same_ends_force_same_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.numerals_same_ends_same_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o AllResults.olean AllResults.lean
+'CarryInheritance.counterexample_in_every_lifted_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.equal_upper_multiplier_lower_base_not_sufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CarryInheritance.actual_numeral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.numerals_same_ends_same_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.actual_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.someInheritsDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryInheritance.Recognition.everyInheritsDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SymmetricCarries
+replaying SymmetricCarries
++ leanchecker -v PositionalNumerals
+replaying PositionalNumerals
++ leanchecker -v CarryInheritance
+replaying CarryInheritance
++ leanchecker -v Recognition
+replaying Recognition
++ leanchecker -v Segments
+replaying Segments
++ leanchecker -v Shells
+replaying Shells
++ leanchecker -v Automaton
+replaying Automaton
++ leanchecker -v NumeralLink
+replaying NumeralLink
++ leanchecker -v FamilyDecision
+replaying FamilyDecision
++ leanchecker -v OuterDigits
+replaying OuterDigits
++ leanchecker -v AllResults
+replaying AllResults
++ leanexport AllResults -- (exact list in verify.sh)
++ leanchecker-paranoid --from-export <export>
+Lean default kernel accepts the solution
++ lean4lean --import <export>
+checked 4092 declarations
++ lean -DwarningAsError=true Examples.lean (actual executable decision procedure)
+2,3; 2,3 -> (some, every) = (false, false)
+2,4; 2,3 -> (some, every) = (false, true)
+3,14; 2,3 -> (some, every) = (true, true)
++ python3 check_inheritance.py (independent finite corroboration, not a proof of the universal theorems)
+PASS: both complete upper products, lower success/failure, unique possible lower multiplier.
+PASS: identical carry words at five lifted bases (including t=100000000).
+PASS: upper carry candidates, direct upper palintiples, lower state checks: 10388 36 218148
+PASS: all elaborations, module replay, paranoid kernel, independent Lean-in-Lean replay, executable decision regressions, Python enumeration.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Length Spectrum of the Frogs’ Ring — Verified Math Notes</title>
+<meta name="description" content="For Dudeney’s 12 frogs the exact length set is 118 + 42h for integers h ≥ 0; the paper also classifies balanced, near-balanced and singleton-opponent populations.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navrow">
+<a href="../../index.html" class="brand">Verified Math Notes</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="../../index.html#verified">Verified results</a></li>
+<li><a href="../../index.html#partial">Mixed-evidence notes</a></li>
+<li><a href="../../REPRODUCE.md">Reproduce</a></li>
+</ul></nav>
+</div></header>
+<main id="main" class="shell">
+<article>
+<header class="paper-head">
+<p class="breadcrumb"><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> / <a href="../../index.html#verified">Verified results</a> / 06</p>
+<p class="kicker">Circular movement puzzles · Research note 06</p>
+<h1>The Length Spectrum of the Frogs’ Ring</h1>
+<p class="meta">Contributed by <strong>shad0wtime</strong> · AI-assisted research under the contributor’s direction.</p>
+<p class="short">118 moves, then 160, then 202. Nothing in between.</p>
+<span class="badge">Main result · Lean verified</span>
+<p class="lede">Dudeney gave the minimum for his twelve frogs. The classification gives every possible length of a legal walk ending at the prescribed target, not just its shortest solution.</p>
+<div class="actions"><a href="paper.pdf" class="primary">Read PDF</a><a href="paper.tex">LaTeX source (.tex)</a><a href="proof/FrogsRing.lean">Lean entry point (.lean)</a></div>
+</header>
+<div class="paper-body">
+<section aria-labelledby="result-title">
+<h2 id="result-title">The result</h2>
+<div class="claim"><p>With n frogs of each color and fixed cyclic endpoint offsets k and ℓ as defined in the paper, every possible walk length, and no other, has the form n² + 2n + (n + 1)(k + ℓ) + n(n + 1)h for integer h ≥ 0. Dudeney’s original endpoint conditions select exactly 118 + 42h.</p></div>
+<h2>What is verified</h2>
+<p>Lean also proves both directions of the listed length formulas when the two populations differ by one and when one frog faces at least three of the other color. The move rules act on individually labeled frogs and one hole. These are walks ending at the target, not first-hitting times or counts of distinct walks. No claim is made for all other unequal populations.</p>
+<p>Named Lean declaration: <code>FrogsRing.balanced_spectrum</code> · <a href="proof/FrogsRing.lean">Source file</a></p>
+</section>
+<section aria-labelledby="context-title">
+<h2 id="context-title">Credit and context</h2>
+<p>Henry E. Dudeney gave the 118-move minimum in The Canterbury Puzzles, problem 48. The exact progression and labeled endpoint classifications are the subject of this note.</p>
+<ul class="linklist"><li><a href="https://www.gutenberg.org/cache/epub/27635/pg27635-images.html">H. E. Dudeney, The Canterbury Puzzles, problem 48 and its solution</a></li></ul>
+<p class="meta">Further references are included in the manuscript. The proof record does not establish worldwide priority.</p>
+</section>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Proof sources and evidence</h2>
+<ul class="linklist"><li><a href="proof/FrogsUnequal.lean">Near-balanced populations</a></li><li><a href="proof/FrogsSingleton.lean">One opposite-color frog</a></li><li><a href="proof/verification.txt">Recorded checker output</a></li></ul>
+<p class="meta">For exact toolchain and build instructions, see the <a href="../../REPRODUCE.md">reproduction guide</a>. The file list below links to the raw individual modules, rather than relying on a web server’s directory listings.</p>
+<details class="files"><summary>Browse all additional files for this work</summary><ul class="tree-list"><li><details><summary>checks/ <span class="meta">(2 files)</span></summary><ul class="tree-list"><li><a href="checks/verify_frogs.py">verify_frogs.py</a></li><li><a href="checks/verify_unequal.py">verify_unequal.py</a></li></ul></details></li><li><details><summary>proof/ <span class="meta">(6 files)</span></summary><ul class="tree-list"><li><a href="proof/FrogsRing.lean">FrogsRing.lean</a></li><li><a href="proof/FrogsSingleton.lean">FrogsSingleton.lean</a></li><li><a href="proof/FrogsUnequal.lean">FrogsUnequal.lean</a></li><li><a href="proof/lean-toolchain">lean-toolchain</a></li><li><a href="proof/verification.txt">verification.txt</a></li><li><a href="proof/verify.sh">verify.sh</a></li></ul></details></li></ul></details>
+<p><a href="../../downloads/proof-sources.zip">Download the collection’s complete proof-source ZIP</a></p>
+</section>
+</div></article></main>
+<footer class="page-footer"><div class="shell">
+<p>AI systems developed and drafted these mathematical results in response to a human-directed research project. Machine checks establish the statements at their stated formal scope, not historical priority or independent human peer review.</p>
+<p><a href="../../index.html">Collection index</a> · <a href="README.md">Plain-text article summary</a> · <a href="../../REPRODUCE.md">Reproduction guide</a> · <a href="../../downloads/proof-sources.zip">Download proof sources</a></p>
+</div></footer></body></html>
